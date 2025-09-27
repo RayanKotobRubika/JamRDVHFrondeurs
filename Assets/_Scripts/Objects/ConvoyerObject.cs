@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class ConvoyerObject : MonoBehaviour, IInteractable
@@ -16,29 +17,36 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
     
     private Renderer _renderer;
 
+    public static Action<ConvoyerObject> OnInteract;
     public static Action<ConvoyerObject> OnCompletion;
 
     private void Start()
     {
         _renderer = GetComponent<Renderer>();
+        GameManager.Instance.GetPlayerController().OnCameraLand += CallStartQTE;
+    }
+
+    private void OnDisable()
+    {
+        if(GameManager.Instance != null)
+            GameManager.Instance.GetPlayerController().OnCameraLand -= CallStartQTE;
     }
 
     public void Interact()
     {
-        QTEHandler.Instance.StartQTE();
-
-        QTEHandler.Instance.OnQTESuccess += Success;
-        QTEHandler.Instance.OnQTEFail += Fail;
-
-        CurrentState = ConvoyerObjectState.Pending;
-        CanInteract = false;
-        
+        OnInteract?.Invoke(this);
         _renderer.material = _pendingMat;
+        CanInteract = false;
+        CurrentState = ConvoyerObjectState.Pending;
     }
 
     private void Success()
     {
+        if (CurrentState != ConvoyerObjectState.Pending) return;
+        GameManager.Instance.GetPlayerController().ClearLookAt();
         _sparkles.transform.parent = null;
+        _sparkles.transform.position = gameObject.transform.position + new Vector3(0, 0.3f, 0);
+        _sparkles.transform.localScale = new Vector3(1f, 1f, 1f);
         _sparkles.Play();
         var main = _sparkles.main;
         main.stopAction = ParticleSystemStopAction.Destroy;
@@ -48,19 +56,37 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         CurrentState = ConvoyerObjectState.Success;
         CanInteract = false;
         
-        OnCompletion?.Invoke(this);
+        GameManager.Instance.CreateWheel.AddWheel();
         
+        OnCompletion?.Invoke(this);
         _renderer.material = _doneMat;
+        Destroy(gameObject);
     }
 
     private void Fail()
     {
+        Debug.Log("hey");
         QTEHandler.Instance.OnQTESuccess -= Success;
         QTEHandler.Instance.OnQTEFail -= Fail;
         
         CurrentState = ConvoyerObjectState.Fail;
-        CanInteract = true;
+        GameManager.Instance.GetPlayerController().ClearLookAt();
 
         _renderer.material = _failMat;
+        Destroy(gameObject);
+    }
+
+    private void CallStartQTE(ConvoyerObject convoyerObject)
+    {
+        if (convoyerObject != this || CurrentState != ConvoyerObjectState.Pending) return;
+        StartCoroutine(WaitThenStart());
+    }
+    
+    private IEnumerator WaitThenStart()
+    {
+        yield return new WaitForSeconds(0.5f);
+        QTEHandler.Instance.OnQTESuccess += Success;
+        QTEHandler.Instance.OnQTEFail += Fail;
+        QTEHandler.Instance.StartQTE();
     }
 }

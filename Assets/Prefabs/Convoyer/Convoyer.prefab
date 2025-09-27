@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 875920018810685849}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.008599998, y: -0.00051998533, z: 0.004569998}
+  m_LocalPosition: {x: 0.008599998, y: -0.00052, z: 0.00333}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -149,7 +149,7 @@ Transform:
   m_GameObject: {fileID: 3540035682360000142}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0063099987, y: -0.00051998533, z: 0.0034800014}
+  m_LocalPosition: {x: 0.0063099987, y: -0.0005199852, z: 0.0023600014}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -180,7 +180,7 @@ Transform:
   m_GameObject: {fileID: 5079987760322485407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.010010002, y: -0.0030699968, z: 0.001720001}
+  m_LocalPosition: {x: 0.010010002, y: -0.0030699968, z: 0.0010800015}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -246,34 +246,34 @@ MonoBehaviour:
   _delayBeforeSpawn: 5
   _timeToLand: 1.5
   _spawnPositions:
-  - Position: {fileID: 0}
+  - SpawnTransform: {fileID: 6903150788716698029}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 4177356894646284949}
+  - SpawnTransform: {fileID: 4177356894646284949}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 1105140080940010345}
+  - SpawnTransform: {fileID: 1105140080940010345}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 4963751249390432256}
+  - SpawnTransform: {fileID: 4963751249390432256}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 6439538885429197860}
+  - SpawnTransform: {fileID: 6439538885429197860}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 5333180486395405661}
+  - SpawnTransform: {fileID: 5333180486395405661}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 2040332498548123394}
+  - SpawnTransform: {fileID: 2040332498548123394}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 7593863483338470851}
+  - SpawnTransform: {fileID: 7593863483338470851}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 346642473489937673}
+  - SpawnTransform: {fileID: 346642473489937673}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
-  - Position: {fileID: 4341962664773053685}
+  - SpawnTransform: {fileID: 4341962664773053685}
     ConvoyerObject: {fileID: 0}
     isTaken: 0
 --- !u!1 &5809514094516962704
@@ -332,7 +332,7 @@ Transform:
   m_GameObject: {fileID: 6918722000091748116}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.010179998, y: 0.0025199847, z: 0.0017199991}
+  m_LocalPosition: {x: 0.010179998, y: 0.00252, z: 0.00108}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -363,7 +363,7 @@ Transform:
   m_GameObject: {fileID: 7318098017760369941}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0059099984, y: -0.00051998533, z: 0.0017199991}
+  m_LocalPosition: {x: 0.0059099984, y: -0.0005199853, z: 0.0010799996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -425,7 +425,7 @@ Transform:
   m_GameObject: {fileID: 8821932964688906087}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.009570001, y: -0.00051998533, z: 0.0034800014}
+  m_LocalPosition: {x: 0.009570001, y: -0.00052, z: 0.00236}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
