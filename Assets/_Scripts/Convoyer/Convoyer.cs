@@ -1,44 +1,78 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public struct ConvoyerObjectStack
+{
+    public Transform SpawnTransform;
+    public ConvoyerObject ConvoyerObject;
+    public bool isTaken;
+}
 
 public class Convoyer : MonoBehaviour
 {
 
     [Header("Convoyer settings")]
     [SerializeField] private GameObject _convoyerObjectPrefab;
-    [SerializeField] private Transform _convoyerObjectSpawnPos;
     [SerializeField] private Transform _convoyerObjectWorkPos;
     [SerializeField] private float _delayBeforeSpawn = 5.0f;
     [SerializeField] private float _timeToLand = 1.5f;
     
-    [SerializeField] private List<Transform> _landingPoints; 
+    [SerializeField] private List<ConvoyerObjectStack> _spawnPositions; 
 
     private void Start()
     {
         //StartCoroutine(SpawnObjectAndMove());
         StartCoroutine(SpawnObject());
+        ConvoyerObject.OnInteract += SetToWork;
+    }
+
+    private void SetToWork(ConvoyerObject convoyerObject)
+    {
+        convoyerObject.transform.parent.position = _convoyerObjectWorkPos.position;
+        GameManager.Instance.GetPlayerController().LookAtPendingObject(convoyerObject);
     }
 
     private IEnumerator SpawnObject()
     {
         
-        int r = Random.Range(0, _landingPoints.Count);
-        
-        GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _landingPoints[r].position, Quaternion.identity);
-        ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
-        conveyorObj.CurrentState = ConvoyerObjectState.Idle;
-        conveyorObj.CanInteract = true;
-        
         yield return new WaitForSeconds(_delayBeforeSpawn);
+        
+        for (int i = 0; i < _spawnPositions.Count; i++)
+        {
+            if (!_spawnPositions[i].isTaken)
+            {
+                GameObject spawnedObject = Instantiate(
+                    _convoyerObjectPrefab,
+                    _spawnPositions[i].SpawnTransform.position,
+                    Quaternion.identity
+                );
+
+                ConvoyerObject convoyerObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
+                convoyerObj.CurrentState = ConvoyerObjectState.Idle;
+                convoyerObj.CanInteract = true;
+
+                ConvoyerObjectStack stack = _spawnPositions[i];
+                stack.ConvoyerObject = convoyerObj;
+                stack.isTaken = true;
+                _spawnPositions[i] = stack;
+
+                break;
+            }
+        }
+        
         StartCoroutine(SpawnObject());
     }
 
     private IEnumerator SpawnObjectAndMove()
     {
-        GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _convoyerObjectSpawnPos.position, Quaternion.identity);
-        ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
-        conveyorObj.CanInteract = false;
+        // GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _convoyerObjectSpawnPos.position, Quaternion.identity);
+        // ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
+        // conveyorObj.CanInteract = false;
 
         float elapsedTimeBeforeNextSpawn = 0;
         float elapsedTime = 0;
@@ -48,13 +82,13 @@ public class Convoyer : MonoBehaviour
             elapsedTimeBeforeNextSpawn += Time.deltaTime;
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / _timeToLand);
-            spawnedObject.transform.position = Vector3.Lerp(_convoyerObjectSpawnPos.position, _convoyerObjectWorkPos.position, t);
+            //spawnedObject.transform.position = Vector3.Lerp(_convoyerObjectSpawnPos.position, _convoyerObjectWorkPos.position, t);
             yield return null;
         }
         
-        spawnedObject.transform.position = _convoyerObjectWorkPos.position;
-        conveyorObj.CurrentState = ConvoyerObjectState.Idle;
-        conveyorObj.CanInteract = true;
+        // spawnedObject.transform.position = _convoyerObjectWorkPos.position;
+        // conveyorObj.CurrentState = ConvoyerObjectState.Idle;
+        // conveyorObj.CanInteract = true;
 
         while (elapsedTimeBeforeNextSpawn < _delayBeforeSpawn)
         {
