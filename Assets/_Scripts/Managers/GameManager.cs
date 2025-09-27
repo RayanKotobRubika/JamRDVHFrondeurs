@@ -7,6 +7,7 @@ public class GameManager : Singleton<GameManager>
 
     [Header("Test")]
     [SerializeField] private CanvasGroup _pauseMenu;
+    [SerializeField] private CanvasGroup _inGameUI;
     
     private InputManager _inputManager;
 
@@ -23,17 +24,18 @@ public class GameManager : Singleton<GameManager>
 
     private void TogglePause()
     {
-        print("Game Paused");
         _gamePaused = !_gamePaused;
 
         if (_gamePaused == true)
         {
+            Helpers.DisableCanvaGroup(_inGameUI);
             _inputManager.DisableController();
             ToggleCursor(true);
             Helpers.EnableCanvaGroup(_pauseMenu);
         }
         else
         {
+            Helpers.EnableCanvaGroup(_inGameUI);
             ToggleCursor(false);
             Helpers.DisableCanvaGroup(_pauseMenu);
             _inputManager.EnableController();
