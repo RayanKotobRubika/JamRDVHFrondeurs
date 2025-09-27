@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Convoyer : MonoBehaviour
@@ -10,10 +11,27 @@ public class Convoyer : MonoBehaviour
     [SerializeField] private Transform _convoyerObjectWorkPos;
     [SerializeField] private float _delayBeforeSpawn = 5.0f;
     [SerializeField] private float _timeToLand = 1.5f;
+    
+    [SerializeField] private List<Transform> _landingPoints; 
 
     private void Start()
     {
-        StartCoroutine(SpawnObjectAndMove());
+        //StartCoroutine(SpawnObjectAndMove());
+        StartCoroutine(SpawnObject());
+    }
+
+    private IEnumerator SpawnObject()
+    {
+        
+        int r = Random.Range(0, _landingPoints.Count);
+        
+        GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _landingPoints[r].position, Quaternion.identity);
+        ConvoyerObject conveyorObj = spawnedObject.GetComponent<ConvoyerObject>();
+        conveyorObj.CurrentState = ConvoyerObjectState.Idle;
+        conveyorObj.CanInteract = true;
+        
+        yield return new WaitForSeconds(_delayBeforeSpawn);
+        StartCoroutine(SpawnObject());
     }
 
     private IEnumerator SpawnObjectAndMove()

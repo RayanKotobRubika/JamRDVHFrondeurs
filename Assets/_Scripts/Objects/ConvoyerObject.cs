@@ -15,6 +15,8 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
     
     private Renderer _renderer;
 
+    public static Action<ConvoyerObject> OnCompletion;
+
     private void Start()
     {
         _renderer = GetComponent<Renderer>();
@@ -40,6 +42,8 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         
         CurrentState = ConvoyerObjectState.Success;
         CanInteract = false;
+        
+        OnCompletion?.Invoke(this);
         
         _renderer.material = _doneMat;
     }
