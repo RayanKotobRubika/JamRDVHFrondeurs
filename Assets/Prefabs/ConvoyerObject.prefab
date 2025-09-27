@@ -122,3 +122,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _doneMat: {fileID: 2100000, guid: 8b20a94371d1e534983feec797cb8350, type: 2}
+  _failMat: {fileID: 2100000, guid: df8a02c401a0e1c4782a1ac8d2329472, type: 2}
+  _pendingMat: {fileID: 2100000, guid: 689e1308f9fef574ab76862a698858c7, type: 2}

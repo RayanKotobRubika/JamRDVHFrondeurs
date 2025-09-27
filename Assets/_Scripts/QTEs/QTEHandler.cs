@@ -52,6 +52,11 @@ public class QTEHandler : MonoBehaviour
 
     public void StartQTE()
     {
+        if (_isActive)
+        {
+            Fail();
+        }
+        
         _currentSequence = new List<Key>();
         for (int i = 0; i < _levelData.Length; i++)
         {

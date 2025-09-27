@@ -20,6 +20,7 @@ public class Convoyer : MonoBehaviour
     {
         GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _convoyerObjectSpawnPos.position, Quaternion.identity);
         ConvoyerObject conveyorObj = spawnedObject.GetComponent<ConvoyerObject>();
+        conveyorObj.CanInteract = false;
 
         float elapsedTimeBeforeNextSpawn = 0;
         float elapsedTime = 0;
@@ -34,6 +35,7 @@ public class Convoyer : MonoBehaviour
         }
         
         spawnedObject.transform.position = _convoyerObjectWorkPos.position;
+        conveyorObj.CurrentState = ConvoyerObjectState.Idle;
         conveyorObj.CanInteract = true;
 
         while (elapsedTimeBeforeNextSpawn < _delayBeforeSpawn)
