@@ -1,13 +1,16 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
 public struct Sound
 {
     public string Name;
-    public AudioClip Clip;
+    public List<AudioClip> Clips;
     public SoundType Type;
+    public bool PlayOnStart;
+    public float PlayDelay;
     public bool Loop;
     public float LoopDelay;
-    public float LoopStartDelay;
+    [Range(0f, 1f)] public float SpatialBlend;
 }

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using Random = UnityEngine.Random;
 
 public class AudioPlayer : MonoBehaviour
 {
@@ -18,28 +19,47 @@ public class AudioPlayer : MonoBehaviour
         {
             AudioSource source = gameObject.AddComponent<AudioSource>();
             
-            source.clip = sound.Clip;
+            source.clip = sound.Clips[Random.Range(0, sound.Clips.Count - 1)];
             source.outputAudioMixerGroup = SoundMixerManager.Instance.GetGroup(sound.Type);
-            source.spatialBlend = 1;
             source.loop = false;
+            source.spatialBlend = sound.SpatialBlend;
 
             _soundSources[sound.Name] = source;
 
+            if (!sound.PlayOnStart) continue;
+
             if (sound.Loop)
             {
-                StartCoroutine(LoopSound(sound, source));
+                StartCoroutine(sound.LoopDelay == 0 ? LoopSound(sound, source) : LoopDelayedSound(sound, source));
+            }
+            else
+            {
+                StartCoroutine(PlayAfterDelay(sound, source));
             }
         }
     }
 
-    private IEnumerator LoopSound(Sound sound, AudioSource source)
+    private IEnumerator LoopDelayedSound(Sound sound, AudioSource source)
     {
-        yield return new WaitForSeconds(sound.LoopStartDelay);
+        yield return new WaitForSeconds(sound.PlayDelay);
 
         while (true)
         {
+            source.clip = sound.Clips[Random.Range(0, sound.Clips.Count)];
             source.Play();
             yield return new WaitForSeconds(sound.LoopDelay);
+        }
+    }
+    
+    private IEnumerator LoopSound(Sound sound, AudioSource source)
+    {
+        yield return new WaitForSeconds(sound.PlayDelay);
+
+        while (true)
+        {
+            source.clip = sound.Clips[Random.Range(0, sound.Clips.Count)];
+            source.Play();
+            yield return new WaitForSeconds(source.clip.length);
         }
     }
 
@@ -54,12 +74,13 @@ public class AudioPlayer : MonoBehaviour
         AudioSource source = _soundSources[name];
         Sound sound = System.Array.Find(SoundList, s => s.Name == name);
 
+        source.clip = sound.Clips[Random.Range(0, sound.Clips.Count - 1)];
         source.Play();
     }
 
-    private IEnumerator PlayAfterDelay(AudioSource source, float delay)
+    private IEnumerator PlayAfterDelay(Sound sound, AudioSource source)
     {
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSeconds(sound.PlayDelay);
         source.Play();
     }
 }

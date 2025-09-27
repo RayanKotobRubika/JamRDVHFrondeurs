@@ -71,15 +71,16 @@ public class QTEHandler : MonoBehaviour
         _timer = _levelData.TimeLimit;
         _isActive = true;
         
-        OnQTEStart?.Invoke(_currentSequence);
-
-        Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
+        AudioManager.Instance.PlaySound("Player", "BreathStart");
+        OnQTEStart?.Invoke(_currentSequence);Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
     }
 
 
     private void OnKeyPressed(InputAction.CallbackContext ctx)
     {
         if (!_isActive) return;
+        
+        if (_currentIndex < 0 || _currentIndex >= _currentSequence.Count) return;
         
         if (ctx.control is not KeyControl keyControl) return;
         
@@ -89,10 +90,12 @@ public class QTEHandler : MonoBehaviour
         {
             OnCorrectInput?.Invoke(_currentIndex);
             _currentIndex++;
-            Debug.Log("Correct: " + pressedKey);
 
             if (_currentIndex >= _currentSequence.Count)
                 Success();
+            else
+                AudioManager.Instance.PlaySound("Player", "QTEAction");
+            
         }
         else
         {
@@ -102,15 +105,17 @@ public class QTEHandler : MonoBehaviour
 
     private void Success()
     {
+        AudioManager.Instance.PlaySound("Player", "QTESuccess");
+        AudioManager.Instance.PlaySound("Player", "BreathEnd");
         _isActive = false;
-        Debug.Log("QTE Success!");
         OnQTESuccess?.Invoke();
     }
 
     private void Fail()
     {
         _isActive = false;
-        Debug.Log("QTE Failed!");
+        AudioManager.Instance.PlaySound("Player", "QTEFail");
+        AudioManager.Instance.PlaySound("Player", "BreathEnd");
         OnQTEFail?.Invoke();
     }
 }
