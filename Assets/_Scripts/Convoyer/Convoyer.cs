@@ -26,7 +26,7 @@ public class Convoyer : MonoBehaviour
         int r = Random.Range(0, _landingPoints.Count);
         
         GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _landingPoints[r].position, Quaternion.identity);
-        ConvoyerObject conveyorObj = spawnedObject.GetComponent<ConvoyerObject>();
+        ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
         conveyorObj.CurrentState = ConvoyerObjectState.Idle;
         conveyorObj.CanInteract = true;
         
@@ -37,7 +37,7 @@ public class Convoyer : MonoBehaviour
     private IEnumerator SpawnObjectAndMove()
     {
         GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _convoyerObjectSpawnPos.position, Quaternion.identity);
-        ConvoyerObject conveyorObj = spawnedObject.GetComponent<ConvoyerObject>();
+        ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
         conveyorObj.CanInteract = false;
 
         float elapsedTimeBeforeNextSpawn = 0;
