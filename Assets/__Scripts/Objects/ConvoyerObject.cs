@@ -45,7 +45,7 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         if (CurrentState != ConvoyerObjectState.Pending) return;
         GameManager.Instance.GetPlayerController().ClearLookAt();
         _sparkles.transform.parent = null;
-        _sparkles.transform.position = gameObject.transform.position + new Vector3(0, 0.3f, 0);
+        _sparkles.transform.position = gameObject.transform.position + new Vector3(0, 0.15f, 0);
         _sparkles.transform.localScale = new Vector3(1f, 1f, 1f);
         _sparkles.Play();
         var main = _sparkles.main;

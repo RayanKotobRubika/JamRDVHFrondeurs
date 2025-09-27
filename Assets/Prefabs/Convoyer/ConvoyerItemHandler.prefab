@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2294153274646102330, guid: 779db270d622342439928112a70ac046, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.037
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 2294153274646102330, guid: 779db270d622342439928112a70ac046, type: 3}
       propertyPath: m_LocalPosition.z
@@ -179,11 +179,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
       propertyPath: ShapeModule.radius.value
-      value: 0.24
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.07
       objectReference: {fileID: 0}
     - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSize.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635378952159408739, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3231328887293523015, guid: 23c614e8527f2ae4fbc5c52c692cf069, type: 3}
       propertyPath: m_Name
