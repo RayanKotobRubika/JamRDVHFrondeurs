@@ -19,6 +19,8 @@ public class QTEHandler : MonoBehaviour
 
     private InputMap _controls;
 
+    public event Action<List<Key>> OnQTEStart;
+    public event Action<int> OnCorrectInput;
     public event Action OnQTESuccess;
     public event Action OnQTEFail;
 
@@ -67,6 +69,8 @@ public class QTEHandler : MonoBehaviour
         _currentIndex = 0;
         _timer = _levelData.TimeLimit;
         _isActive = true;
+        
+        OnQTEStart?.Invoke(_currentSequence);
 
         Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
     }
@@ -83,6 +87,7 @@ public class QTEHandler : MonoBehaviour
         if (pressedKey == _currentSequence[_currentIndex])
         {
             _currentIndex++;
+            OnCorrectInput?.Invoke(_currentIndex);
             Debug.Log("Correct: " + pressedKey);
 
             if (_currentIndex >= _currentSequence.Count)

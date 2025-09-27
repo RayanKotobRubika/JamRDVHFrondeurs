@@ -1,0 +1,106 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class QTEArrows : MonoBehaviour
+{
+    [SerializeField] private Sprite _qteArrow;
+    [SerializeField] private List<Image> _arrowImages;
+    [SerializeField] private Color _defaultColor;
+    [SerializeField] private Color _validatedColor;
+    [SerializeField] private Color _successColor;
+    [SerializeField] private Color _errorColor;
+    [SerializeField] private float _hideDelay = 0.5f;
+
+    private void OnEnable()
+    {
+        if (QTEHandler.Instance == null) return;
+
+        QTEHandler.Instance.OnQTEStart += ShowSequence;
+        QTEHandler.Instance.OnQTEFail += ShowFail;
+        QTEHandler.Instance.OnQTESuccess += Success;
+        QTEHandler.Instance.OnCorrectInput += ValidateArrow;
+    }
+
+    private void OnDisable()
+    {
+        if (QTEHandler.Instance == null) return;
+
+        QTEHandler.Instance.OnQTEStart -= ShowSequence;
+        QTEHandler.Instance.OnQTEFail -= ShowFail;
+        QTEHandler.Instance.OnQTESuccess -= Success;
+        QTEHandler.Instance.OnCorrectInput -= ValidateArrow;
+    }
+
+    private void ShowSequence(List<Key> sequence)
+    {
+        HideAll();
+
+        for (int i = 0; i < sequence.Count && i < _arrowImages.Count; i++)
+        {
+            Image img = _arrowImages[i];
+            img.gameObject.SetActive(true);
+            img.sprite = _qteArrow;
+            img.transform.rotation = Quaternion.Euler(0f, 0f, GetRotation(sequence[i]));
+            img.color = _defaultColor;
+        }
+    }
+
+    private void ValidateArrow(int index)
+    {
+        if (index < 0 || index >= _arrowImages.Count) return;
+        _arrowImages[index].color = _validatedColor;
+    }
+
+    private void ShowFail()
+    {
+        foreach (Image img in _arrowImages.Where(img => img.gameObject.activeSelf))
+        {
+            img.color = _errorColor;
+        }
+
+        StopAllCoroutines();
+        StartCoroutine(HideAfterDelay());
+    }
+
+    private void Success()
+    {
+        foreach (Image img in _arrowImages.Where(img => img.gameObject.activeSelf))
+        {
+            img.color = _successColor;
+        }
+        
+        StopAllCoroutines();
+        StartCoroutine(HideAfterDelay());
+    }
+
+    private IEnumerator HideAfterDelay()
+    {
+        yield return new WaitForSeconds(_hideDelay);
+        HideAll();
+    }
+
+    private void HideAll()
+    {
+        foreach (Image img in _arrowImages)
+        {
+            img.gameObject.SetActive(false);
+            img.color = _defaultColor;
+        }
+    }
+
+    private float GetRotation(Key key)
+    {
+        return key switch
+        {
+            Key.RightArrow => 0f,
+            Key.UpArrow    => 90f,
+            Key.LeftArrow  => 180f,
+            Key.DownArrow  => 270f,
+            _              => 0f
+        };
+    }
+}
