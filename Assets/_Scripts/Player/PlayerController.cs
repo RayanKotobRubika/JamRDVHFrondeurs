@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, 100f))
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
-            if(interactable != null)
+            if(interactable != null && interactable.CanInteract == true)
                 interactable.Interact();
         }
     }
