@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     private float xRotation = 0f;
     
     private InputManager _inputManager;
+    
+    private Rigidbody _rigidbody;
 
     private void Start()
     {
@@ -22,16 +24,20 @@ public class PlayerController : MonoBehaviour
 
         _inputManager.OnClick += Click;
         
+        _rigidbody = GetComponent<Rigidbody>();
+        
         GameManager.Instance.ToggleCursor(false);
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         Vector2 moveInput = _inputManager.Move;
         Vector2 lookInput = _inputManager.Look;
-        
+
         Vector3 move = new Vector3(moveInput.x, 0, moveInput.y);
-        _playerBody.Translate(move * _movementSpeed * Time.deltaTime);
+        move = transform.TransformDirection(move);
+        move *= _movementSpeed * Time.fixedDeltaTime;
+        _rigidbody.MovePosition(_rigidbody.position + move);
         
         _playerBody.Rotate(Vector3.up * lookInput.x * _cameraSensitivity);
         
