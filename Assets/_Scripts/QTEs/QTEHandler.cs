@@ -50,7 +50,7 @@ public class QTEHandler : MonoBehaviour
             Fail();
     }
 
-    private void StartQTE()
+    public void StartQTE()
     {
         _currentSequence = new List<Key>();
         for (int i = 0; i < _levelData.Length; i++)
