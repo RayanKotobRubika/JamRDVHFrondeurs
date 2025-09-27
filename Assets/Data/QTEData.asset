@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: QTEData
   m_EditorClassIdentifier: 
   Data:
-  - Keys: 13010000140100001201000011010000
+  - Keys: 3d0000003e0000003f00000040000000
     TimeLimit: 5
     Length: 3

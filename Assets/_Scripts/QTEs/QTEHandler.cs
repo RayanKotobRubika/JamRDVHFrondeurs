@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class QTEHandler : MonoBehaviour
 {
@@ -12,10 +12,12 @@ public class QTEHandler : MonoBehaviour
     [SerializeField] private QTEData _data;
 
     private QTELevelData _levelData;
-    private List<KeyCode> _currentSequence;
+    private List<Key> _currentSequence;
     private int _currentIndex;
     private float _timer;
     private bool _isActive;
+
+    private InputMap _controls;
 
     public event Action OnQTESuccess;
     public event Action OnQTEFail;
@@ -30,35 +32,30 @@ public class QTEHandler : MonoBehaviour
         
         Instance = this;
         _levelData = _data.Data[_level];
+
+        _controls = new InputMap();
+        _controls.Enable();
+        _controls.QTE.ArrowKey.performed += OnKeyPressed;
     }
+
+    private void OnEnable() => _controls.Enable();
+    private void OnDisable() => _controls.Disable();
 
     private void Update()
     {
         if (!_isActive) return;
 
         _timer -= Time.deltaTime;
-        
         if (_timer <= 0f)
-        {
             Fail();
-            return;
-        }
-
-        if (!Input.anyKeyDown) return;
-        
-        foreach (KeyCode key in _levelData.Keys.Where(key => Input.GetKeyDown(key)))
-        {
-            CheckInput(key);
-            break;
-        }
     }
 
-    public void StartQTE()
+    private void StartQTE()
     {
-        _currentSequence = new List<KeyCode>();
+        _currentSequence = new List<Key>();
         for (int i = 0; i < _levelData.Length; i++)
         {
-            KeyCode randomKey = _levelData.Keys[UnityEngine.Random.Range(0, _levelData.Keys.Count)];
+            Key randomKey = _levelData.Keys[UnityEngine.Random.Range(0, _levelData.Keys.Count)];
             _currentSequence.Add(randomKey);
         }
 
@@ -69,16 +66,27 @@ public class QTEHandler : MonoBehaviour
         Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
     }
 
-    private void CheckInput(KeyCode input)
+
+    private void OnKeyPressed(InputAction.CallbackContext ctx)
     {
-        if (input == _currentSequence[_currentIndex])
+        if (!_isActive) return;
+        
+        if (ctx.control is not KeyControl keyControl) return;
+        
+        Key pressedKey = keyControl.keyCode;
+
+        if (pressedKey == _currentSequence[_currentIndex])
         {
             _currentIndex++;
-            Debug.Log("Correct: " + input);
+            Debug.Log("Correct: " + pressedKey);
 
-            if (_currentIndex >= _currentSequence.Count) Success();
+            if (_currentIndex >= _currentSequence.Count)
+                Success();
         }
-        else Fail();
+        else
+        {
+            Fail();
+        }
     }
 
     private void Success()

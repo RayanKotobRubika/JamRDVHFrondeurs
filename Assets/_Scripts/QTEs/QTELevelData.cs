@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [Serializable]
 public struct QTELevelData 
 {
-    public List<KeyCode> Keys;
+    public List<Key> Keys;
     public float TimeLimit;
     public int Length;
 }
