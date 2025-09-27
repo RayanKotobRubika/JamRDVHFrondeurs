@@ -1,0 +1,46 @@
+using System.Collections;
+using UnityEngine;
+
+public class Convoyer : MonoBehaviour
+{
+
+    [Header("Convoyer settings")]
+    [SerializeField] private GameObject _convoyerObjectPrefab;
+    [SerializeField] private Transform _convoyerObjectSpawnPos;
+    [SerializeField] private Transform _convoyerObjectWorkPos;
+    [SerializeField] private float _delayBeforeSpawn = 5.0f;
+    [SerializeField] private float _timeToLand = 1.5f;
+
+    private void Start()
+    {
+        StartCoroutine(SpawnObjectAndMove());
+    }
+
+    private IEnumerator SpawnObjectAndMove()
+    {
+        GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _convoyerObjectSpawnPos.position, Quaternion.identity);
+        ConvoyerObject conveyorObj = spawnedObject.GetComponent<ConvoyerObject>();
+
+        float elapsedTimeBeforeNextSpawn = 0;
+        float elapsedTime = 0;
+        
+        while (elapsedTime < _timeToLand)
+        {
+            elapsedTimeBeforeNextSpawn += Time.deltaTime;
+            elapsedTime += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsedTime / _timeToLand);
+            spawnedObject.transform.position = Vector3.Lerp(_convoyerObjectSpawnPos.position, _convoyerObjectWorkPos.position, t);
+            yield return null;
+        }
+        
+        spawnedObject.transform.position = _convoyerObjectWorkPos.position;
+        conveyorObj.CanInteract = true;
+
+        while (elapsedTimeBeforeNextSpawn < _delayBeforeSpawn)
+        {
+            elapsedTimeBeforeNextSpawn += Time.deltaTime;
+            yield return null;
+        }
+        StartCoroutine(SpawnObjectAndMove());
+    }
+}
