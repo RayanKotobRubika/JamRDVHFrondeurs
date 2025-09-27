@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
+[DefaultExecutionOrder(-1)]
 public class QTEHandler : MonoBehaviour
 {
     public static QTEHandler Instance;
@@ -86,8 +87,8 @@ public class QTEHandler : MonoBehaviour
 
         if (pressedKey == _currentSequence[_currentIndex])
         {
-            _currentIndex++;
             OnCorrectInput?.Invoke(_currentIndex);
+            _currentIndex++;
             Debug.Log("Correct: " + pressedKey);
 
             if (_currentIndex >= _currentSequence.Count)

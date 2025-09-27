@@ -15,10 +15,8 @@ public class QTEArrows : MonoBehaviour
     [SerializeField] private Color _errorColor;
     [SerializeField] private float _hideDelay = 0.5f;
 
-    private void OnEnable()
+    private void Start()
     {
-        if (QTEHandler.Instance == null) return;
-
         QTEHandler.Instance.OnQTEStart += ShowSequence;
         QTEHandler.Instance.OnQTEFail += ShowFail;
         QTEHandler.Instance.OnQTESuccess += Success;
@@ -27,8 +25,6 @@ public class QTEArrows : MonoBehaviour
 
     private void OnDisable()
     {
-        if (QTEHandler.Instance == null) return;
-
         QTEHandler.Instance.OnQTEStart -= ShowSequence;
         QTEHandler.Instance.OnQTEFail -= ShowFail;
         QTEHandler.Instance.OnQTESuccess -= Success;
@@ -37,6 +33,7 @@ public class QTEArrows : MonoBehaviour
 
     private void ShowSequence(List<Key> sequence)
     {
+        Debug.Log("aa");
         HideAll();
 
         for (int i = 0; i < sequence.Count && i < _arrowImages.Count; i++)
@@ -96,9 +93,9 @@ public class QTEArrows : MonoBehaviour
     {
         return key switch
         {
-            Key.RightArrow => 0f,
+            Key.LeftArrow => 0f,
             Key.UpArrow    => 90f,
-            Key.LeftArrow  => 180f,
+            Key.RightArrow  => 180f,
             Key.DownArrow  => 270f,
             _              => 0f
         };
