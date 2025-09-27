@@ -71,8 +71,8 @@ public class QTEHandler : MonoBehaviour
         _timer = _levelData.TimeLimit;
         _isActive = true;
         
-        AudioManager.Instance.PlaySound("Player", "BreathStart");
-        OnQTEStart?.Invoke(_currentSequence);Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
+        AudioManager.Instance.PlaySound("Player", "QTEStart");
+        OnQTEStart?.Invoke(_currentSequence);//Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
     }
 
 
@@ -106,7 +106,7 @@ public class QTEHandler : MonoBehaviour
     private void Success()
     {
         AudioManager.Instance.PlaySound("Player", "QTESuccess");
-        AudioManager.Instance.PlaySound("Player", "BreathEnd");
+        AudioManager.Instance.PlaySound("Player", "QTEEnd");
         _isActive = false;
         OnQTESuccess?.Invoke();
     }
@@ -115,7 +115,7 @@ public class QTEHandler : MonoBehaviour
     {
         _isActive = false;
         AudioManager.Instance.PlaySound("Player", "QTEFail");
-        AudioManager.Instance.PlaySound("Player", "BreathEnd");
+        AudioManager.Instance.PlaySound("Player", "QTEEnd");
         OnQTEFail?.Invoke();
     }
 }

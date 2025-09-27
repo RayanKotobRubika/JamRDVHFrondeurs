@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5418927929248552093}
   - component: {fileID: 340649942236739637}
+  - component: {fileID: 6218210783370296712}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -75,6 +76,19 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &6218210783370296712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4459399133418489286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LookAtOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &4872813761606108250
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,6 +338,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4835203764764522358}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5556432315479849962}
   m_SourcePrefab: {fileID: 100100000, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
 --- !u!1 &1244219563925415228 stripped
 GameObject:
@@ -395,6 +412,94 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 1
+--- !u!114 &5556432315479849962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244219563925415228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 569c0a3d1d06993458dcae2be19282df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Player
+  SoundList:
+  - Name: QTEStart
+    Clips:
+    - {fileID: 8300000, guid: bed361485d70eb84c9e36b515a910cbe, type: 3}
+    - {fileID: 8300000, guid: 1c1003ac2a77dea41919c5139267faa0, type: 3}
+    - {fileID: 8300000, guid: d837ba5fd6e274a499fe7ebe3f27ce0b, type: 3}
+    - {fileID: 8300000, guid: 1fa726cf6fbffd4449f3a89215e557d8, type: 3}
+    - {fileID: 8300000, guid: 6001bd5dba6e00341b047aec4cc4a4d5, type: 3}
+    - {fileID: 8300000, guid: 62f96a55d3d3db043aee272756b1606e, type: 3}
+    - {fileID: 8300000, guid: 56af691aa3a33a742acf95da45071419, type: 3}
+    - {fileID: 8300000, guid: 9147c926dd3a77143b5632b586fc0724, type: 3}
+    - {fileID: 8300000, guid: 8d2750511f85a65418195fc9cdb51723, type: 3}
+    - {fileID: 8300000, guid: b14ae997bf15a8f43ba18ff70af0e7cb, type: 3}
+    - {fileID: 8300000, guid: 2d938be396a1b244192d8a5ae3995e33, type: 3}
+    - {fileID: 8300000, guid: a0451690a7e84f44b8cc1d2d7ffa682e, type: 3}
+    - {fileID: 8300000, guid: 5e361be9e1d24c84a8624e64363b5a80, type: 3}
+    - {fileID: 8300000, guid: 0f21d97785250854285b70dbc5aca45e, type: 3}
+    Type: 0
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 0
+    LoopDelay: 0
+    SpatialBlend: 0
+  - Name: QTEEnd
+    Clips:
+    - {fileID: 8300000, guid: 141def88a2394a948aad8dd2aa8a4b28, type: 3}
+    - {fileID: 8300000, guid: f28f078fd59c0f547a5d97ca55e49e45, type: 3}
+    - {fileID: 8300000, guid: 75f41e12cdf30e648912939a2d1f664e, type: 3}
+    - {fileID: 8300000, guid: dde1927f8d0fed042aa791c4c0e42282, type: 3}
+    - {fileID: 8300000, guid: 95d3489a45c638448b55decb29e1fa41, type: 3}
+    - {fileID: 8300000, guid: 81ef1d849771a834ba5ee9f2118829ce, type: 3}
+    - {fileID: 8300000, guid: 2e07d63527b16c64ebfab04a5ffcbda0, type: 3}
+    - {fileID: 8300000, guid: e413593add5ccbc4db0e19e5cfabef56, type: 3}
+    - {fileID: 8300000, guid: 9ff8e37ee07ed8942986b2c0a2b284cd, type: 3}
+    - {fileID: 8300000, guid: f857435a82da8564895a812226813558, type: 3}
+    - {fileID: 8300000, guid: 5ef733e1a6c24384c9beb564fee33379, type: 3}
+    Type: 0
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 0
+    LoopDelay: 0
+    SpatialBlend: 0
+  - Name: QTEFail
+    Clips:
+    - {fileID: 8300000, guid: 8046a9c4dbd2a1244b6b66967f879a78, type: 3}
+    Type: 0
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 0
+    LoopDelay: 0
+    SpatialBlend: 0
+  - Name: QTESuccess
+    Clips:
+    - {fileID: 8300000, guid: f07460b3ebf9b104c89296ffdae281f2, type: 3}
+    Type: 1
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 0
+    LoopDelay: 0
+    SpatialBlend: 0
+  - Name: QTEAction
+    Clips:
+    - {fileID: 8300000, guid: b6165017b1966d74687fb2205eed2d35, type: 3}
+    - {fileID: 8300000, guid: 3286bfb230721cd43b139cc5785b5b98, type: 3}
+    - {fileID: 8300000, guid: 853b5c3f4ede2ab48be3857f4837eed2, type: 3}
+    - {fileID: 8300000, guid: 4b507afc9b731cc4f911edd7bde64832, type: 3}
+    - {fileID: 8300000, guid: 0a39780a7caec8a4598706bb1e0d8cf4, type: 3}
+    - {fileID: 8300000, guid: 59ca0efaab7b87a478d0d20db9b8860e, type: 3}
+    - {fileID: 8300000, guid: b8e2b9d89b9218a43a1e75f96c2a3c7a, type: 3}
+    Type: 1
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 0
+    LoopDelay: 0
+    SpatialBlend: 0
 --- !u!4 &1877873181036773254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
