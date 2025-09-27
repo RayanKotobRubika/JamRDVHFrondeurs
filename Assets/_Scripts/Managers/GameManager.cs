@@ -4,10 +4,12 @@ using UnityEngine;
 public class GameManager : Singleton<GameManager>
 {
     private bool _gamePaused = false;
-
-    [Header("Test")]
+    
     [SerializeField] private CanvasGroup _pauseMenu;
     [SerializeField] private CanvasGroup _inGameUI;
+    [SerializeField] private PlayerController _playerController;
+    
+    public CreateWheel CreateWheel;
     
     private InputManager _inputManager;
 
@@ -54,5 +56,10 @@ public class GameManager : Singleton<GameManager>
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
+    }
+
+    public PlayerController GetPlayerController()
+    {
+        return _playerController;
     }
 }

@@ -2,12 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 [Serializable]
 public struct ConvoyerObjectStack
 {
-    public Transform Position;
+    public Transform SpawnTransform;
     public ConvoyerObject ConvoyerObject;
     public bool isTaken;
 }
@@ -27,19 +28,43 @@ public class Convoyer : MonoBehaviour
     {
         //StartCoroutine(SpawnObjectAndMove());
         StartCoroutine(SpawnObject());
+        ConvoyerObject.OnInteract += SetToWork;
+    }
+
+    private void SetToWork(ConvoyerObject convoyerObject)
+    {
+        convoyerObject.transform.parent.position = _convoyerObjectWorkPos.position;
+        GameManager.Instance.GetPlayerController().LookAtPendingObject(convoyerObject);
     }
 
     private IEnumerator SpawnObject()
     {
         
-        //int r = Random.Range(0, _landingPoints.Count);
-        
-        // GameObject spawnedObject = Instantiate(_convoyerObjectPrefab, _landingPoints[r].position, Quaternion.identity);
-        // ConvoyerObject conveyorObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
-        // conveyorObj.CurrentState = ConvoyerObjectState.Idle;
-        // conveyorObj.CanInteract = true;
-        
         yield return new WaitForSeconds(_delayBeforeSpawn);
+        
+        for (int i = 0; i < _spawnPositions.Count; i++)
+        {
+            if (!_spawnPositions[i].isTaken)
+            {
+                GameObject spawnedObject = Instantiate(
+                    _convoyerObjectPrefab,
+                    _spawnPositions[i].SpawnTransform.position,
+                    Quaternion.identity
+                );
+
+                ConvoyerObject convoyerObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
+                convoyerObj.CurrentState = ConvoyerObjectState.Idle;
+                convoyerObj.CanInteract = true;
+
+                ConvoyerObjectStack stack = _spawnPositions[i];
+                stack.ConvoyerObject = convoyerObj;
+                stack.isTaken = true;
+                _spawnPositions[i] = stack;
+
+                break;
+            }
+        }
+        
         StartCoroutine(SpawnObject());
     }
 
