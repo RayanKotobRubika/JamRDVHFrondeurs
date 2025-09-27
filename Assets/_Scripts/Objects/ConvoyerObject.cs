@@ -39,7 +39,7 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         QTEHandler.Instance.OnQTEFail -= Fail;
         
         CurrentState = ConvoyerObjectState.Success;
-        CanInteract = true;
+        CanInteract = false;
         
         _renderer.material = _doneMat;
     }
