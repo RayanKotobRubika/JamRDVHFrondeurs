@@ -8,6 +8,7 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
     [SerializeField] private Material _doneMat;
     [SerializeField] private Material _failMat;
     [SerializeField] private Material _pendingMat;
+    [SerializeField] private ParticleSystem _sparkles;
 
     public bool CanInteract { get; set; } = true;
 
@@ -37,6 +38,10 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
 
     private void Success()
     {
+        _sparkles.transform.parent = null;
+        _sparkles.Play();
+        var main = _sparkles.main;
+        main.stopAction = ParticleSystemStopAction.Destroy;
         QTEHandler.Instance.OnQTESuccess -= Success;
         QTEHandler.Instance.OnQTEFail -= Fail;
         
