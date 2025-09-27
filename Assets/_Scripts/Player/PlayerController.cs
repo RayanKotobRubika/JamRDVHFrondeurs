@@ -5,7 +5,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float _movementSpeed = 2.0f;
-    [SerializeField] private float _cameraSensitivity = 2.0f;
+    [SerializeField] private float _cameraSensitivity = 1.0f;
 
     [Header("References")]
     [SerializeField] private Transform _playerBody;
@@ -46,7 +46,9 @@ public class PlayerController : MonoBehaviour
         Ray ray = _playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (Physics.Raycast(ray, out RaycastHit hit, 100f))
         {
-            Debug.Log("Hit " + hit.collider.name);
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            if(interactable != null)
+                interactable.Interact();
         }
     }
 }
