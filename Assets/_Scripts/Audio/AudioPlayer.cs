@@ -20,6 +20,7 @@ public class AudioPlayer : MonoBehaviour
             
             source.clip = sound.Clip;
             source.outputAudioMixerGroup = SoundMixerManager.Instance.GetGroup(sound.Type);
+            source.spatialBlend = 1;
             source.loop = false;
 
             _soundSources[sound.Name] = source;
@@ -37,10 +38,7 @@ public class AudioPlayer : MonoBehaviour
 
         while (true)
         {
-            if (!source.isPlaying)
-            {
-                source.Play();
-            }
+            source.Play();
             yield return new WaitForSeconds(sound.LoopDelay);
         }
     }
