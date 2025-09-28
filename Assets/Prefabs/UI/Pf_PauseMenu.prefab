@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 8472925426173327865}
   - component: {fileID: 4768905111739062341}
   m_Layer: 0
-  m_Name: PauseMenu
+  m_Name: Pf_PauseMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 7051863767810514578}
   - component: {fileID: 2646308450209457901}
   m_Layer: 0
-  m_Name: InGameUI
+  m_Name: Pf_InGameUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

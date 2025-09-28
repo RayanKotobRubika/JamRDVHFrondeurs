@@ -184,7 +184,7 @@ GameObject:
   - component: {fileID: 5494046155109184227}
   - component: {fileID: 7690795399331146611}
   m_Layer: 0
-  m_Name: AudioManager
+  m_Name: Pf_AudioManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

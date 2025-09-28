@@ -337,7 +337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7286927218168726539}
   m_Layer: 0
-  m_Name: QTEPanel
+  m_Name: Pf_QTEPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

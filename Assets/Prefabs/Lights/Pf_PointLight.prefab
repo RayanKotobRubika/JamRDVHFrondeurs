@@ -131,7 +131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6059978740283075876}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Pf_PointLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

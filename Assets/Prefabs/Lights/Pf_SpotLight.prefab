@@ -615,7 +615,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4126067662232007226}
   m_Layer: 0
-  m_Name: Spot
+  m_Name: Pf_SpotLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
