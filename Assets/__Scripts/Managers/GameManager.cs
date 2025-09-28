@@ -3,6 +3,14 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
+
+    public enum GameLevel
+    {
+        Act1,
+        Act2,
+        Act3
+    }
+    
     private bool _gamePaused = false;
     
     [SerializeField] private CanvasGroup _pauseMenu;
@@ -12,6 +20,8 @@ public class GameManager : Singleton<GameManager>
     public CreateWheel CreateWheel;
     
     private InputManager _inputManager;
+
+    public Action<GameLevel> OnGameLevelChanged;
 
     private void Start()
     {
