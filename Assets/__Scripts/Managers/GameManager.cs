@@ -87,6 +87,7 @@ public class GameManager : Singleton<GameManager>
 
     public void StartActOne()
     {
+        EndScreenHandler.Instance.HideAll();
         targetGameAct = EnumGameAct.Act1;
         StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }

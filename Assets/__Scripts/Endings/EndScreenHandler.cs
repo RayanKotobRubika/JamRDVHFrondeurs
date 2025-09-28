@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EndScreenHandler : MonoBehaviour
 {
@@ -66,7 +67,7 @@ public class EndScreenHandler : MonoBehaviour
         Helpers.EnableCanvaGroup(group);
     }
 
-    private IEnumerator FadeOut(CanvasGroup group)
+    private IEnumerator FadeOut(CanvasGroup group, bool disableGO = true)
     {
         float startAlpha = group.alpha;
         float elapsed = 0f;
@@ -80,7 +81,8 @@ public class EndScreenHandler : MonoBehaviour
 
         group.alpha = 0;
         Helpers.DisableCanvaGroup(group);
-        group.gameObject.SetActive(false);
+        if(disableGO)
+            group.gameObject.SetActive(false);
     }
 
     public void ShowPlayAgain()
@@ -106,5 +108,6 @@ public class EndScreenHandler : MonoBehaviour
         yield return StartCoroutine(FadeOut(_explanationGroup));
         yield return StartCoroutine(FadeOut(_playAgainGroup));
         yield return StartCoroutine(FadeOut(_contextGroup));
+        yield return StartCoroutine(FadeOut(_screenGroup, false));
     }
 }

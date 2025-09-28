@@ -1274,6 +1274,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: QTEEnd
     Clips:
     - {fileID: 8300000, guid: 141def88a2394a948aad8dd2aa8a4b28, type: 3}
@@ -1293,6 +1297,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: QTEFail
     Clips:
     - {fileID: 8300000, guid: 8046a9c4dbd2a1244b6b66967f879a78, type: 3}
@@ -1302,6 +1310,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: QTESuccess
     Clips:
     - {fileID: 8300000, guid: f07460b3ebf9b104c89296ffdae281f2, type: 3}
@@ -1311,6 +1323,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: QTEAction
     Clips:
     - {fileID: 8300000, guid: b6165017b1966d74687fb2205eed2d35, type: 3}
@@ -1326,6 +1342,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
 --- !u!4 &1877873181036773254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
