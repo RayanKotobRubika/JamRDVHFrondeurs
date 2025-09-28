@@ -2505,7 +2505,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7855a0364b718424cb0f1ae5e9eeeb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _levelTime: 2
+  _levelTime: 50
   _slider: {fileID: 1458308475}
 --- !u!1 &1650422060
 GameObject:
