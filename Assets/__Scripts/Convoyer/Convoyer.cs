@@ -26,9 +26,29 @@ public class Convoyer : MonoBehaviour
 
     private void Start()
     {
-        //StartCoroutine(SpawnObjectAndMove());
-        StartCoroutine(SpawnObject());
         ConvoyerObject.OnInteract += SetToWork;
+        SceneTransition.Instance.OnTransitionOnGoing += ClearStack;
+        SceneTransition.Instance.OnTransitionEnd += StartProducing;
+    }
+
+    private void ClearStack()
+    {
+        for (int i = 0; i < _spawnPositions.Count; i++)
+        {
+            ConvoyerObjectStack stack = _spawnPositions[i];
+            if (stack.ConvoyerObject != null)
+            {
+                Destroy(stack.ConvoyerObject.gameObject);
+                stack.ConvoyerObject = null;
+            }
+            stack.isTaken = false;
+            _spawnPositions[i] = stack;
+        }
+    }
+
+    private void StartProducing()
+    {
+        StartCoroutine(SpawnObject());
     }
 
     private void SetToWork(ConvoyerObject convoyerObject)

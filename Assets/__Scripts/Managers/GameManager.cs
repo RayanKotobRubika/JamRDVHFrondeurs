@@ -18,34 +18,47 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private CanvasGroup _inGameUI;
     [SerializeField] private PlayerController _playerController;
     
-    private EnumGameAct _gameAct = EnumGameAct.Act1;
+    private EnumGameAct _currentGameAct = EnumGameAct.Act1;
     
     public CreateWheel CreateWheel;
     
-    public EnumGameAct CurrentGameAct { get => _gameAct; set => _gameAct = value; }
+    public EnumGameAct CurrentGameAct { get => _currentGameAct; set => _currentGameAct = value; }
     
     private InputManager _inputManager;
 
     public Action<EnumGameAct> OnGameLevelChanged;
+
+    private EnumGameAct targetGameAct;
 
     private void Start()
     {
         _inputManager = InputManager.Instance;
         _inputManager.OnPause += TogglePause;
 
-        SceneTransition.Instance.OnTransitionOnGoing += TestLevelSwitch;
-        StartCoroutine(SceneTransition.Instance.BeginTransition());
+        SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
     }
 
     private void OnDisable()
     {
         _inputManager.OnPause -= TogglePause;
-        SceneTransition.Instance.OnTransitionOnGoing -= TestLevelSwitch;
+        SceneTransition.Instance.OnTransitionOnGoing -= RefreshScene;
     }
 
-    private void TestLevelSwitch()
+    private void RefreshScene()
     {
-        SwitchToAct(EnumGameAct.Act2);
+        SwitchToAct(targetGameAct);
+    }
+
+    public void GoToNextAct(EnumGameAct gameAct)
+    {
+        targetGameAct = gameAct;
+        StartCoroutine(SceneTransition.Instance.BeginTransition());
+    }
+
+    public void RestartCurrentAct()
+    {
+        targetGameAct = _currentGameAct;
+        StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }
 
     private void TogglePause()
@@ -89,7 +102,7 @@ public class GameManager : Singleton<GameManager>
 
     public void SwitchToAct(EnumGameAct gameAct)
     {
-        _gameAct = gameAct;
-        OnGameLevelChanged?.Invoke(_gameAct);
+        _currentGameAct = gameAct;
+        OnGameLevelChanged?.Invoke(_currentGameAct);
     }
 }

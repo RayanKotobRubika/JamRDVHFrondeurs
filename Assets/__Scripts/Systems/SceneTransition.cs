@@ -36,17 +36,20 @@ public class SceneTransition : Singleton<SceneTransition>
         _textAlpha = _textColor.a;
     }
 
-    private void UpdateActText()
+    private void UpdateActText(bool restart)
     {
-        _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct + 1);
+        if(restart)
+            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct);
+        else
+            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct + 1);
     }
 
-    public IEnumerator BeginTransition()
+    public IEnumerator BeginTransition(bool restart = false)
     {
         InputManager.Instance.DisableEverything();
         
         OnTransitionBegin?.Invoke();
-        UpdateActText();
+        UpdateActText(restart);
 
         yield return StartCoroutine(FadeInBlackScreen());
         OnTransitionOnGoing?.Invoke();
