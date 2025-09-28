@@ -155,6 +155,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b7444fc911bf6c24f8b7eec9487127af, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8233091386691834207, guid: dcb3ad8108ce79d4d93e24d2a6554bd1, type: 3}
+    - target: {fileID: -7511558181221131132, guid: b7444fc911bf6c24f8b7eec9487127af, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -3874704425999596296, guid: dcb3ad8108ce79d4d93e24d2a6554bd1, type: 3}
+    - target: {fileID: -5754084199372789682, guid: b7444fc911bf6c24f8b7eec9487127af, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5497295023049067278, guid: dcb3ad8108ce79d4d93e24d2a6554bd1, type: 3}
     - target: {fileID: 919132149155446097, guid: b7444fc911bf6c24f8b7eec9487127af, type: 3}
       propertyPath: m_Name
       value: Whistle

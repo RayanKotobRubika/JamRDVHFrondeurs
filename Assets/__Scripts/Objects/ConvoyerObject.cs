@@ -10,8 +10,11 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
     [SerializeField] private Material _failMat;
     [SerializeField] private Material _pendingMat;
     [SerializeField] private ParticleSystem _sparkles;
+    [SerializeField] private ParticleSystem _spawnParticles;
 
     public bool CanInteract { get; set; } = true;
+    
+    public ParticleSystem SpawnParticles { get => _spawnParticles; private set => _spawnParticles = value; }
 
     public ConvoyerObjectState CurrentState { get; set; } = ConvoyerObjectState.Traveling;
     

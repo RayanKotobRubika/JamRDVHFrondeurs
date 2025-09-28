@@ -123,6 +123,7 @@ public class Convoyer : MonoBehaviour
                 ConvoyerObject convoyerObj = spawnedObject.GetComponentInChildren<ConvoyerObject>();
                 convoyerObj.CurrentState = ConvoyerObjectState.Idle;
                 convoyerObj.CanInteract = true;
+                convoyerObj.SpawnParticles.Play();
 
                 ConvoyerObjectStack stack = _spawnPositions[i];
                 stack.ConvoyerObject = convoyerObj;
