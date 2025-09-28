@@ -13,4 +13,8 @@ public struct Sound
     public bool Loop;
     public float LoopDelay;
     [Range(0f, 1f)] public float SpatialBlend;
+    [Range(0f, 1f)] public float Volume;
+    public AudioRolloffMode RolloffMode;
+    public float MinDistance;
+    public float MaxDistance;
 }

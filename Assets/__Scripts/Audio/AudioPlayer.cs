@@ -23,6 +23,18 @@ public class AudioPlayer : MonoBehaviour
             source.outputAudioMixerGroup = SoundMixerManager.Instance.GetGroup(sound.Type);
             source.loop = false;
             source.spatialBlend = sound.SpatialBlend;
+            source.volume = sound.Volume;
+            source.rolloffMode = sound.RolloffMode;
+            if (source.minDistance == 0 && source.maxDistance == 0)
+            {
+                source.minDistance = 1;
+                source.maxDistance = 500;
+            }
+            else
+            {
+                source.minDistance = sound.MinDistance;
+                source.maxDistance = sound.MaxDistance;
+            }
 
             _soundSources[sound.Name] = source;
 
