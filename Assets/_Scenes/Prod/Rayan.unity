@@ -197,9 +197,159 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 235120542934556763, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 235120542934556763, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 790001863962769516, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 790001863962769516, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 790001863962769516, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 794438991396017348, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 866355656467359154, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1211372485746899535, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1385707562340091727, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1771675870906935824, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 1771675870906935824, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 1771675870906935824, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 2221828106311728475, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 2221828106311728475, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 2221828106311728475, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 2270718672358086128, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2283626786750632845, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 325
+      objectReference: {fileID: 0}
+    - target: {fileID: 2288297975713242726, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: 'Act 2 : 1857'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2432937713389483945, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2432937713389483945, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500178314442419008, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: " \u201CTrop, c\u2019est trop ! Schneider nous rabaisse encore nos salaires
+        !\u201D\r\nLes marteaux se sont tus, les forges refroidissent, et une foule
+        d\u2019ouvriers se regroupe sur la place. Certains crient qu\u2019il faut
+        cesser le travail pour se faire entendre. Un contrema\xEEtre passe en lan\xE7ant
+        un regard s\xE9v\xE8re : \u201CQuiconque quittera son poste sera not\xE9.
+        Schneider saura qui lui est fid\xE8le.\u201D\r\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500178314442419008, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500178314442419008, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545705629598619984, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2604844211595304110, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "\u201CDis-moi, j\u2019ai vu ton voisin ralentir la forge aujourd\u2019hui.
+        Tu l\u2019as remarqu\xE9, toi aussi ?\u201D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2604844211595304110, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2604844211595304110, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637134171030623585, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "\u201CCitoyens du Creusot, l\u2019heure est venue de choisir votre
+        d\xE9put\xE9 : Monsieur Eug\xE8ne Schneider, notre ma\xEEtre des forges et
+        candidat officiel de l\u2019empereur, sollicite votre confiance pour un nouveau
+        mandat en Sa\xF4ne-et-Loire. Lui renouvellerez-vous votre suffrage, ou donnerez-vous
+        votre voix \xE0 son opposant ?\u201D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637134171030623585, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637134171030623585, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948928289411194476, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 3033169984295592226, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "Eug\xE8ne Schneider"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3033169984295592226, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 3033169984295592226, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 3377802967050439242, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 325
+      objectReference: {fileID: 0}
+    - target: {fileID: 3415957798533370184, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3464459022401616407, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
       propertyPath: m_LocalPosition.x
@@ -241,6 +391,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3888171318058903252, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "Suivre vos camarades en gr\xE8ve"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3888171318058903252, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 3888171318058903252, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 4040056891608764625, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4362622741177141583, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 325
+      objectReference: {fileID: 0}
     - target: {fileID: 4790094541880583593, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
       propertyPath: m_Name
       value: ---------- UI ----------
@@ -257,6 +427,30 @@ PrefabInstance:
       propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5493855977763795600, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5493855977763795600, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5493855977763795600, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 5537324933071809849, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5537324933071809849, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5537324933071809849, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
     - target: {fileID: 5575741523414630114, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -265,9 +459,105 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ReloadScene
       objectReference: {fileID: 0}
+    - target: {fileID: 6175156825478521155, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7334424158624796944, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7505955826542891470, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7745226630481850546, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "Se taire ou d\xE9fendre le camarade."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7745226630481850546, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7745226630481850546, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7780690297127267538, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "D\xE9noncer le camarade."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7780690297127267538, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7780690297127267538, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7819323979299937156, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: "Rester fid\xE8le \xE0 l\u2019usine et poursuivre le travail"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7819323979299937156, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7819323979299937156, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7915200340090121808, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 7915200340090121808, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 7915200340090121808, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611077625745119433, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8854839861460438392, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9062721418852816778, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9136128221395889804, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: Antoine Pierre Daron.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9136128221395889804, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSize
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 9136128221395889804, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185551890994120535, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185551890994120535, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185551890994120535, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -300
+      objectReference: {fileID: 0}
+    - target: {fileID: 9200703432627839508, guid: 942395cd55b87484fb382eedb4701a37, type: 3}
+      propertyPath: m_text
+      value: 'Act 1 : 1838'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1286,6 +1576,14 @@ PrefabInstance:
       propertyPath: _blackScreenImage
       value: 
       objectReference: {fileID: 85276958}
+    - target: {fileID: 404287968492468288, guid: 7b2b220038b59ac48ae9064c2cf37867, type: 3}
+      propertyPath: _blackScreenFadeInTime
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 404287968492468288, guid: 7b2b220038b59ac48ae9064c2cf37867, type: 3}
+      propertyPath: _blackScreenFadeOutTime
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3715874628951744985, guid: 7b2b220038b59ac48ae9064c2cf37867, type: 3}
       propertyPath: m_Name
       value: SceneTransition

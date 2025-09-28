@@ -39,9 +39,24 @@ public class SceneTransition : Singleton<SceneTransition>
     private void UpdateActText(bool restart)
     {
         if(restart)
-            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct) + " - " + GetYear();
+            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct) + " - " + GetYear() + "\n\n" + GetQuote();
         else
             _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct + 1);
+    }
+
+    private string GetQuote()
+    {
+        switch ((int)GameManager.Instance.CurrentGameAct)
+        {
+            case 1:
+                return "C’est de ces douleurs-là que sortent vos richesses,\nPrinces ! ces dénuements nourrissent vos largesses\n";
+            case 2:
+                return "Sans trêve, nuit et jour, dans le siècle où nous sommes,\nAinsi que des raisins on écrase des hommes,\nEt l’or sort du pressoir.\n";
+            case 3:
+                return "Ah ! Quelqu’un parlera. La muse, c’est l’histoire.\nQuelqu’un élèvera la voix dans la nuit noire.\n";
+        }
+
+        return "";
     }
 
     private string GetYear()
@@ -49,9 +64,9 @@ public class SceneTransition : Singleton<SceneTransition>
         switch ((int)GameManager.Instance.CurrentGameAct)
         {
             case 1:
-                return "1837";
+                return "1838";
             case 2:
-                return "1840";
+                return "1857";
             case 3:
                 return "1870";
         }
