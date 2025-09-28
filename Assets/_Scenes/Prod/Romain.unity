@@ -2308,6 +2308,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7288897798574570909, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
+      propertyPath: _delayBeforeSpawn
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2586,6 +2590,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 7872566407846161755, guid: 3cf762425505c80488002a3938a76369, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2615,6 +2623,10 @@ PrefabInstance:
       propertyPath: CreateWheel
       value: 
       objectReference: {fileID: 2137796938}
+    - target: {fileID: 6062972917477608326, guid: 23df9ca24000a6a4e941147385b3e6a9, type: 3}
+      propertyPath: CurrentGameAct
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6062972917477608326, guid: 23df9ca24000a6a4e941147385b3e6a9, type: 3}
       propertyPath: _playerController
       value: 

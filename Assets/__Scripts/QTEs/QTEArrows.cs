@@ -33,7 +33,7 @@ public class QTEArrows : MonoBehaviour
 
     private void ShowSequence(List<Key> sequence)
     {
-        Debug.Log("aa");
+        //Debug.Log("aa");
         HideAll();
 
         for (int i = 0; i < sequence.Count && i < _arrowImages.Count; i++)

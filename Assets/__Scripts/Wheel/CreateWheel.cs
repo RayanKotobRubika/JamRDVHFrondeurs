@@ -24,6 +24,10 @@ public class CreateWheel : MonoBehaviour
         }
 
         GameObject newWheel = Instantiate(_wheelPrefab, spawnPos, Quaternion.identity);
+        ParticleSystem ps = newWheel.GetComponentInChildren<ParticleSystem>();
+        ps.Play();
+        var main = ps.main;
+        main.stopAction = ParticleSystemStopAction.Destroy;
         newWheel.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
         _wheels.Add(newWheel);
     }

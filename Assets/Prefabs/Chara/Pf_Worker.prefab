@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
       propertyPath: m_Name
-      value: Worker
+      value: Pf_Worker
       objectReference: {fileID: 0}
     - target: {fileID: 7205140776170859923, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -67,6 +67,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7036213049465896255, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5326075586983327978}
+    - targetCorrespondingSourceObject: {fileID: -7029948723529949830, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5203352181108693952}
   m_SourcePrefab: {fileID: 100100000, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
 --- !u!1 &3561594510576107363 stripped
 GameObject:
@@ -95,3 +98,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!137 &3689917557443653583 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7205140776170859923, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
+  m_PrefabInstance: {fileID: 5821172085115798108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5672406647225851686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7029948723529949830, guid: a905f4d3deb62a54cbddc227c591d54f, type: 3}
+  m_PrefabInstance: {fileID: 5821172085115798108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5203352181108693952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5672406647225851686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7266835a5a376b4fa9f4980da72ab0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _act2Outfit: {fileID: 2100000, guid: ec00d9ab5d5b3bf4983d4707b0010236, type: 2}
+  _renderer: {fileID: 3689917557443653583}

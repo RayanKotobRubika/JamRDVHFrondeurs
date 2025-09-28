@@ -34,6 +34,22 @@ public class Convoyer : MonoBehaviour
     private void SetToWork(ConvoyerObject convoyerObject)
     {
         convoyerObject.transform.parent.position = _convoyerObjectWorkPos.position;
+        
+        // Debug.Log($"Je cherche {convoyerObject.name}, instanceID={convoyerObject.GetInstanceID()}");
+        //
+        // for (int i = 0; i < _spawnPositions.Count; i++)
+        // {
+        //     if (_spawnPositions[i].ConvoyerObject != null)
+        //         Debug.Log($"Slot {i} contient {_spawnPositions[i].ConvoyerObject.name}, instanceID={_spawnPositions[i].ConvoyerObject.GetInstanceID()}");
+        //     else
+        //         Debug.Log($"Slot {i} est vide");
+        // }
+        
+        int index = _spawnPositions.FindIndex(x => x.ConvoyerObject == convoyerObject);
+        ConvoyerObjectStack pendingObject = _spawnPositions[index];
+        pendingObject.isTaken = false;
+        pendingObject.ConvoyerObject = null;
+        _spawnPositions[index] = pendingObject;
         GameManager.Instance.GetPlayerController().LookAtPendingObject(convoyerObject);
     }
 

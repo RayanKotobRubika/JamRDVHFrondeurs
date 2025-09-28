@@ -1,14 +1,15 @@
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(-10)]
 public class GameManager : Singleton<GameManager>
 {
 
     public enum EnumGameAct
     {
-        Act1,
-        Act2,
-        Act3
+        Act1 = 1,
+        Act2 = 2,
+        Act3 = 3
     }
     
     private bool _gamePaused = false;
@@ -17,8 +18,11 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private CanvasGroup _inGameUI;
     [SerializeField] private PlayerController _playerController;
     
+    private EnumGameAct _gameAct = EnumGameAct.Act1;
+    
     public CreateWheel CreateWheel;
-    public EnumGameAct CurrentGameAct = EnumGameAct.Act1;
+    
+    public EnumGameAct CurrentGameAct { get => _gameAct; set => _gameAct = value; }
     
     private InputManager _inputManager;
 
@@ -85,7 +89,7 @@ public class GameManager : Singleton<GameManager>
 
     public void SwitchToAct(EnumGameAct gameAct)
     {
-        CurrentGameAct = gameAct;
-        OnGameLevelChanged?.Invoke(CurrentGameAct);
+        _gameAct = gameAct;
+        OnGameLevelChanged?.Invoke(_gameAct);
     }
 }

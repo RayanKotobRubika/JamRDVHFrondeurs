@@ -45,9 +45,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _acts:
-  - GameAct: 0
-    DefaultItemOnCart: {fileID: 0}
   - GameAct: 1
     DefaultItemOnCart: {fileID: 0}
   - GameAct: 2
+    DefaultItemOnCart: {fileID: 0}
+  - GameAct: 3
     DefaultItemOnCart: {fileID: 0}
