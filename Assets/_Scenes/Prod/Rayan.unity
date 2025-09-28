@@ -930,7 +930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 869669946972548257, guid: 1e2fb80c96684564a9ab1fcdf3cc6dfc, type: 3}
       propertyPath: SoundList.Array.data[0].Volume
-      value: 1
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: 869669946972548257, guid: 1e2fb80c96684564a9ab1fcdf3cc6dfc, type: 3}
       propertyPath: SoundList.Array.data[2].Volume
