@@ -30,6 +30,7 @@ public class Convoyer : MonoBehaviour
     {
         //_produceCoroutine = StartCoroutine(SpawnObject());
         ConvoyerObject.OnInteract += SetToWork;
+        GameManager.Instance.OnLost += StopProducing;
         GameManager.Instance.OnGameLevelChanged += UpdateProductionSpeed;
         SceneTransition.Instance.OnTransitionBegin += StopProducing;
         SceneTransition.Instance.OnTransitionOnGoing += ClearStack;
@@ -46,6 +47,7 @@ public class Convoyer : MonoBehaviour
         if (SceneTransition.Instance != null)
         {
             SceneTransition.Instance.OnTransitionBegin -= StopProducing;
+            GameManager.Instance.OnLost -= StopProducing;
             SceneTransition.Instance.OnTransitionOnGoing -= ClearStack;
             SceneTransition.Instance.OnTransitionEnd -= StartProducing;
         }
@@ -56,13 +58,13 @@ public class Convoyer : MonoBehaviour
         switch (gameAct)
         {
             case GameManager.EnumGameAct.Act1:
-                _delayBeforeSpawn = 5f;
+                _delayBeforeSpawn = 3f;
                 break;
             case GameManager.EnumGameAct.Act2:
-                _delayBeforeSpawn = 3.5f;
+                _delayBeforeSpawn = 4f;
                 break;
             case GameManager.EnumGameAct.Act3:
-                _delayBeforeSpawn = 2.5f;
+                _delayBeforeSpawn = 3.5f;
                 break;
         }
     }
@@ -74,12 +76,13 @@ public class Convoyer : MonoBehaviour
             ConvoyerObjectStack stack = _spawnPositions[i];
             if (stack.ConvoyerObject != null)
             {
-                Destroy(stack.ConvoyerObject.gameObject);
+                Destroy(stack.ConvoyerObject.transform.parent.gameObject);
                 stack.ConvoyerObject = null;
             }
             stack.isTaken = false;
             _spawnPositions[i] = stack;
         }
+        GameManager.Instance.CurrentObjectCount = 0;
     }
 
     private void StartProducing()
@@ -89,8 +92,12 @@ public class Convoyer : MonoBehaviour
 
     private void StopProducing()
     {
-        if(_produceCoroutine != null)
+        if (_produceCoroutine != null)
+        {
+            Debug.Log("Stop producing AAAAAAAAAAAAAAA");
             StopCoroutine(_produceCoroutine);
+            ClearStack();
+        }
     }
 
     private void SetToWork(ConvoyerObject convoyerObject)
@@ -135,7 +142,7 @@ public class Convoyer : MonoBehaviour
             }
         }
         
-        StartCoroutine(SpawnObject());
+        _produceCoroutine = StartCoroutine(SpawnObject());
     }
 
     private IEnumerator SpawnObjectAndMove()
