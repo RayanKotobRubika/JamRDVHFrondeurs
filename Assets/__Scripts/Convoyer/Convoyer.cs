@@ -26,14 +26,50 @@ public class Convoyer : MonoBehaviour
 
     private void Start()
     {
-        //StartCoroutine(SpawnObjectAndMove());
-        StartCoroutine(SpawnObject());
         ConvoyerObject.OnInteract += SetToWork;
+        SceneTransition.Instance.OnTransitionOnGoing += ClearStack;
+        SceneTransition.Instance.OnTransitionEnd += StartProducing;
+    }
+
+    private void ClearStack()
+    {
+        for (int i = 0; i < _spawnPositions.Count; i++)
+        {
+            ConvoyerObjectStack stack = _spawnPositions[i];
+            if (stack.ConvoyerObject != null)
+            {
+                Destroy(stack.ConvoyerObject.gameObject);
+                stack.ConvoyerObject = null;
+            }
+            stack.isTaken = false;
+            _spawnPositions[i] = stack;
+        }
+    }
+
+    private void StartProducing()
+    {
+        StartCoroutine(SpawnObject());
     }
 
     private void SetToWork(ConvoyerObject convoyerObject)
     {
         convoyerObject.transform.parent.position = _convoyerObjectWorkPos.position;
+        
+        // Debug.Log($"Je cherche {convoyerObject.name}, instanceID={convoyerObject.GetInstanceID()}");
+        //
+        // for (int i = 0; i < _spawnPositions.Count; i++)
+        // {
+        //     if (_spawnPositions[i].ConvoyerObject != null)
+        //         Debug.Log($"Slot {i} contient {_spawnPositions[i].ConvoyerObject.name}, instanceID={_spawnPositions[i].ConvoyerObject.GetInstanceID()}");
+        //     else
+        //         Debug.Log($"Slot {i} est vide");
+        // }
+        
+        int index = _spawnPositions.FindIndex(x => x.ConvoyerObject == convoyerObject);
+        ConvoyerObjectStack pendingObject = _spawnPositions[index];
+        pendingObject.isTaken = false;
+        pendingObject.ConvoyerObject = null;
+        _spawnPositions[index] = pendingObject;
         GameManager.Instance.GetPlayerController().LookAtPendingObject(convoyerObject);
     }
 

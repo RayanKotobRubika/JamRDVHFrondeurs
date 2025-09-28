@@ -2,28 +2,65 @@ using System;
 using UnityEditor.Analytics;
 using UnityEngine;
 
+[DefaultExecutionOrder(-10)]
 public class GameManager : Singleton<GameManager>
 {
+
+    public enum EnumGameAct
+    {
+        Act1 = 1,
+        Act2 = 2,
+        Act3 = 3
+    }
+    
     private bool _gamePaused = false;
     
     [SerializeField] private CanvasGroup _pauseMenu;
     [SerializeField] private CanvasGroup _inGameUI;
     [SerializeField] private PlayerController _playerController;
     
+    private EnumGameAct _currentGameAct = EnumGameAct.Act1;
+    
     public CreateWheel CreateWheel;
     
+    public EnumGameAct CurrentGameAct { get => _currentGameAct; set => _currentGameAct = value; }
+    
     private InputManager _inputManager;
+
+    public Action<EnumGameAct> OnGameLevelChanged;
+
+    private EnumGameAct targetGameAct;
 
     private void Start()
     {
         _inputManager = InputManager.Instance;
         _inputManager.OnPause += TogglePause;
         TimeManager.Instance.OnTimerEnd += EndGame;
+
+        SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
     }
 
     private void OnDisable()
     {
         _inputManager.OnPause -= TogglePause;
+        SceneTransition.Instance.OnTransitionOnGoing -= RefreshScene;
+    }
+
+    private void RefreshScene()
+    {
+        SwitchToAct(targetGameAct);
+    }
+
+    public void GoToNextAct(EnumGameAct gameAct)
+    {
+        targetGameAct = gameAct;
+        StartCoroutine(SceneTransition.Instance.BeginTransition());
+    }
+
+    public void RestartCurrentAct()
+    {
+        targetGameAct = _currentGameAct;
+        StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }
 
     private void TogglePause()
@@ -89,5 +126,11 @@ public class GameManager : Singleton<GameManager>
     public PlayerController GetPlayerController()
     {
         return _playerController;
+    }
+
+    public void SwitchToAct(EnumGameAct gameAct)
+    {
+        _currentGameAct = gameAct;
+        OnGameLevelChanged?.Invoke(_currentGameAct);
     }
 }
