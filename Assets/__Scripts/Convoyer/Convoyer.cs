@@ -30,9 +30,34 @@ public class Convoyer : MonoBehaviour
     {
         //_produceCoroutine = StartCoroutine(SpawnObject());
         ConvoyerObject.OnInteract += SetToWork;
+        GameManager.Instance.OnGameLevelChanged += UpdateProductionSpeed;
         SceneTransition.Instance.OnTransitionBegin += StopProducing;
         SceneTransition.Instance.OnTransitionOnGoing += ClearStack;
         SceneTransition.Instance.OnTransitionEnd += StartProducing;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Instance.OnGameLevelChanged -= UpdateProductionSpeed;
+        SceneTransition.Instance.OnTransitionBegin -= StopProducing;
+        SceneTransition.Instance.OnTransitionOnGoing -= ClearStack;
+        SceneTransition.Instance.OnTransitionEnd -= StartProducing;
+    }
+
+    private void UpdateProductionSpeed(GameManager.EnumGameAct gameAct)
+    {
+        switch (gameAct)
+        {
+            case GameManager.EnumGameAct.Act1:
+                _delayBeforeSpawn = 5f;
+                break;
+            case GameManager.EnumGameAct.Act2:
+                _delayBeforeSpawn = 3.5f;
+                break;
+            case GameManager.EnumGameAct.Act3:
+                _delayBeforeSpawn = 2.5f;
+                break;
+        }
     }
 
     private void ClearStack()
@@ -57,7 +82,8 @@ public class Convoyer : MonoBehaviour
 
     private void StopProducing()
     {
-        StopCoroutine(_produceCoroutine);
+        if(_produceCoroutine != null)
+            StopCoroutine(_produceCoroutine);
     }
 
     private void SetToWork(ConvoyerObject convoyerObject)

@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEditor.Analytics;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -18,7 +19,10 @@ public class GameManager : Singleton<GameManager>
     
     [SerializeField] private CanvasGroup _pauseMenu;
     [SerializeField] private CanvasGroup _inGameUI;
+    [SerializeField] private CanvasGroup _mainmenu;
     [SerializeField] private PlayerController _playerController;
+
+    public CinemachineCamera MainMenuCamera;
     
     private EnumGameAct _currentGameAct = EnumGameAct.Act1;
     
@@ -34,7 +38,9 @@ public class GameManager : Singleton<GameManager>
 
     private void Start()
     {
+        //_currentGameAct = EnumGameAct.Act2;
         _inputManager = InputManager.Instance;
+        _inputManager.DisableController();
         _inputManager.OnPause += TogglePause;
         TimeManager.Instance.OnTimerEnd += EndGame;
 
@@ -42,7 +48,8 @@ public class GameManager : Singleton<GameManager>
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
         SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
         
-        StartActOne();
+        //StartActOne();
+        //GoToNextAct(EnumGameAct.Act3);
     }
 
     private void OnDisable()
@@ -153,5 +160,16 @@ public class GameManager : Singleton<GameManager>
     public void ActiveInGameUI()
     {
         Helpers.EnableCanvaGroup(_inGameUI);
+        ToggleCursor(false);
+    }
+
+    public void DisableMainMenu()
+    {
+        Helpers.DisableCanvaGroup(_mainmenu);
+    }
+
+    public void ShowMainMenu()
+    {
+        Helpers.EnableCanvaGroup(_mainmenu);
     }
 }

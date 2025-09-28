@@ -69,10 +69,14 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         QTEHandler.Instance.OnQTEFail -= Fail;
         
         CurrentState = ConvoyerObjectState.Fail;
-        GameManager.Instance.GetPlayerController().ClearLookAt();
 
         _renderer.material = _failMat;
-        Destroy(gameObject);
+        if (CurrentState == ConvoyerObjectState.Fail)
+        {
+            QTEHandler.Instance.OnQTESuccess += Success;
+            QTEHandler.Instance.OnQTEFail += Fail;
+            QTEHandler.Instance.StartQTE();
+        }
     }
 
     private void CallStartQTE(ConvoyerObject convoyerObject)

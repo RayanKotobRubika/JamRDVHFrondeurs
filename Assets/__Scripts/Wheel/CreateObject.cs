@@ -22,15 +22,19 @@ public class CreateObject : MonoBehaviour
     public List<CreateObjectPrefabByAct> _objectsToCraft;
     public Transform _wheelSpawnTransform;
     public List<WhistleObjectSpawn> _whistleSpawnTransforms;
+    public List<WhistleObjectSpawn> _canonSpawnTransforms;
     private List<GameObject> _createdObjects = new List<GameObject>();
     
     public float _horizontalJitter = 0.1f;
 
     public int ObjectProduced;
 
+    private int _canonCraftStage;
+
     private void Start()
     {
         ObjectProduced = 0;
+        _canonCraftStage = 0;
         SceneTransition.Instance.OnTransitionOnGoing += ClearCreatedObjects;
     }
 
@@ -53,6 +57,9 @@ public class CreateObject : MonoBehaviour
                 break;
             case GameManager.EnumGameAct.Act2:
                 AddWhistle();
+                break;
+            case GameManager.EnumGameAct.Act3:
+                AddCanon();
                 break;
         }
     }
@@ -88,28 +95,55 @@ public class CreateObject : MonoBehaviour
             if (!_whistleSpawnTransforms[i].isTaken)
             {
                 WhistleObjectSpawn whistleObjectStruct = _whistleSpawnTransforms[i];
-                GameObject spawnedWhistle = Instantiate(_objectsToCraft.Find(e => e.GameAct == GameManager.Instance.CurrentGameAct).ObjectToCraft, _whistleSpawnTransforms[i].Spawn.position, Quaternion.identity);
-                whistleObjectStruct.isTaken = true;
+                GameObject prefab = _objectsToCraft.Find(e => e.GameAct == GameManager.Instance.CurrentGameAct).ObjectToCraft;
+                GameObject spawnedWhistle = Instantiate(prefab, whistleObjectStruct.Spawn.position, prefab.transform.rotation);
+                
+                Vector3 euler = spawnedWhistle.transform.rotation.eulerAngles;
+                
                 if (Random.value > 0.5f)
-                {
-                    spawnedWhistle.transform.rotation = Quaternion.Euler(
-                        spawnedWhistle.transform.rotation.eulerAngles.x,
-                        -90f,
-                        spawnedWhistle.transform.rotation.eulerAngles.z
-                    );
-                }
+                    euler.y = -90f;
 
-                Vector3 pos = spawnedWhistle.transform.position;
-                pos.y += Random.Range(-_horizontalJitter, _horizontalJitter);
-                spawnedWhistle.transform.position = pos;
+                float jitter = 20f;
+                euler.y += Random.Range(-jitter, jitter);
+
+                spawnedWhistle.transform.rotation = Quaternion.Euler(euler);
                 
                 ParticleSystem ps = spawnedWhistle.GetComponentInChildren<ParticleSystem>();
                 ps.Play();
                 var main = ps.main;
                 main.stopAction = ParticleSystemStopAction.Destroy;
+                
                 _createdObjects.Add(spawnedWhistle);
                 ObjectProduced += 1;
+                whistleObjectStruct.isTaken = true;
                 _whistleSpawnTransforms[i] = whistleObjectStruct;
+                break;
+            }
+        }
+    }
+    
+    private void AddCanon()
+    {
+        _canonCraftStage++;
+        if (_canonCraftStage < 4) return;
+        for (int i = 0; i < _canonSpawnTransforms.Count; i++)
+        {
+            if (!_canonSpawnTransforms[i].isTaken)
+            {
+                WhistleObjectSpawn canonObjectStruct = _canonSpawnTransforms[i];
+                GameObject prefab = _objectsToCraft.Find(e => e.GameAct == GameManager.Instance.CurrentGameAct).ObjectToCraft;
+                GameObject spawnedWhistle = Instantiate(prefab, canonObjectStruct.Spawn.position, prefab.transform.rotation);
+                
+                ParticleSystem ps = spawnedWhistle.GetComponentInChildren<ParticleSystem>();
+                ps.Play();
+                var main = ps.main;
+                main.stopAction = ParticleSystemStopAction.Destroy;
+                
+                _createdObjects.Add(spawnedWhistle);
+                ObjectProduced += 1;
+                canonObjectStruct.isTaken = true;
+                _canonSpawnTransforms[i] = canonObjectStruct;
+                _canonCraftStage = 0;
                 break;
             }
         }

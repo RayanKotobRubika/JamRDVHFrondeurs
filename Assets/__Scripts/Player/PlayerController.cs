@@ -34,8 +34,6 @@ public class PlayerController : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody>();
         _inputManager = InputManager.Instance;
         _inputManager.OnClick += Click;
-
-        GameManager.Instance.ToggleCursor(false);
     }
 
     private void FixedUpdate()
