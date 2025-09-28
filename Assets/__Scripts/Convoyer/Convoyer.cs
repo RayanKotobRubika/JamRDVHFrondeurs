@@ -38,10 +38,17 @@ public class Convoyer : MonoBehaviour
 
     private void OnDisable()
     {
-        GameManager.Instance.OnGameLevelChanged -= UpdateProductionSpeed;
-        SceneTransition.Instance.OnTransitionBegin -= StopProducing;
-        SceneTransition.Instance.OnTransitionOnGoing -= ClearStack;
-        SceneTransition.Instance.OnTransitionEnd -= StartProducing;
+        ConvoyerObject.OnInteract -= SetToWork;
+        
+        if(GameManager.Instance != null)
+            GameManager.Instance.OnGameLevelChanged -= UpdateProductionSpeed;
+
+        if (SceneTransition.Instance != null)
+        {
+            SceneTransition.Instance.OnTransitionBegin -= StopProducing;
+            SceneTransition.Instance.OnTransitionOnGoing -= ClearStack;
+            SceneTransition.Instance.OnTransitionEnd -= StartProducing;
+        }
     }
 
     private void UpdateProductionSpeed(GameManager.EnumGameAct gameAct)

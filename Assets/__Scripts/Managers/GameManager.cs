@@ -39,6 +39,7 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         //_currentGameAct = EnumGameAct.Act2;
+        _currentGameAct = EnumGameAct.Act1;
         _inputManager = InputManager.Instance;
         _inputManager.DisableController();
         _inputManager.OnPause += TogglePause;
@@ -47,7 +48,7 @@ public class GameManager : Singleton<GameManager>
         SceneTransition.Instance.OnTransitionBegin += HideInGameUI;
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
         SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
-        
+
         //StartActOne();
         //GoToNextAct(EnumGameAct.Act3);
     }
@@ -65,6 +66,7 @@ public class GameManager : Singleton<GameManager>
 
     private void RefreshScene()
     {
+        QTEHandler.Instance.SuccessCount = 0;
         SwitchToAct(targetGameAct);
     }
 
@@ -74,9 +76,9 @@ public class GameManager : Singleton<GameManager>
         StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }
 
-    public void GoToNextAct(EnumGameAct gameAct)
+    public void GoToNextAct()
     {
-        targetGameAct = gameAct;
+        targetGameAct = _currentGameAct + 1;
         StartCoroutine(SceneTransition.Instance.BeginTransition());
     }
 
@@ -149,6 +151,7 @@ public class GameManager : Singleton<GameManager>
     public void SwitchToAct(EnumGameAct gameAct)
     {
         _currentGameAct = gameAct;
+        QTEHandler.Instance.Level = (int)_currentGameAct - 1;
         OnGameLevelChanged?.Invoke(_currentGameAct);
     }
 

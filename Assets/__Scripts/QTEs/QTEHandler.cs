@@ -20,8 +20,10 @@ public class QTEHandler : MonoBehaviour
 
     private InputMap _controls;
 
-    public int SuccessCount { get; private set; } = 0;
+    public int SuccessCount { get; set; } = 0;
     public bool IsWin => SuccessCount >= _levelData.RequiredQTECount;
+    
+    public int Level { get => _level; set => _level = value; }
 
     public event Action<List<Key>, float> OnQTEStart;
     public event Action<int> OnCorrectInput;
@@ -49,6 +51,7 @@ public class QTEHandler : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log("Level: " + _level);
         if (!_isActive) return;
 
         Timer -= Time.deltaTime;

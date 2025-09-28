@@ -21,7 +21,7 @@ public class PlayButton : MonoBehaviour
 
     public void onClick()
     {
-        GameManager.Instance.StartActOne();
+        GameManager.Instance.GoToNextAct();
         GameManager.Instance.ToggleCursor(true);
         GameManager.Instance.DisableMainMenu();
     }
