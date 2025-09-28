@@ -10324,6 +10324,18 @@ PrefabInstance:
       propertyPath: LightsModule.intensityCurve.scalar
       value: 8.47
       objectReference: {fileID: 0}
+    - target: {fileID: 6712665504903697088, guid: d61a61f67e424c8419205c264ebd4eb5, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.11836951
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712665504903697088, guid: d61a61f67e424c8419205c264ebd4eb5, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.16386403
+      objectReference: {fileID: 0}
+    - target: {fileID: 6712665504903697088, guid: d61a61f67e424c8419205c264ebd4eb5, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.18867922
+      objectReference: {fileID: 0}
     - target: {fileID: 8286144482834173948, guid: d61a61f67e424c8419205c264ebd4eb5, type: 3}
       propertyPath: m_Name
       value: VFX_Godray (1)
