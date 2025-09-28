@@ -111,6 +111,8 @@ public class VoteScreenHandler : MonoBehaviour
 
     private IEnumerator HideAllSequence()
     {
+        AudioManager.Instance.StopSound("Stereo", "Ambient Vote "+(int)GameManager.Instance.CurrentGameAct);
+        AudioManager.Instance.PlaySound("Music", "Vote"+(int)GameManager.Instance.CurrentGameAct);
         foreach (var set in _screenSets)
         {
             foreach (var group in set.Groups)
@@ -125,12 +127,15 @@ public class VoteScreenHandler : MonoBehaviour
         {
             case 1:
                 AudioManager.Instance.StopSound("Stereo", "Ambient Vote 1");
+                AudioManager.Instance.PlaySound("Music", "Vote1");
                 break;
             case 2:
                 AudioManager.Instance.StopSound("Stereo", "Ambient Vote 2");
+                AudioManager.Instance.PlaySound("Music", "Vote2");
                 break;
             case 3:
                 AudioManager.Instance.StopSound("Stereo", "Ambient Vote 3");
+                AudioManager.Instance.PlaySound("Music", "Vote3");
                 break;
         } 
     }

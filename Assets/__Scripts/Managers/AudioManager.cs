@@ -19,13 +19,19 @@ public class AudioManager : MonoBehaviour
         RegisterPlayers();
     }
 
+    private void Start()
+    {
+        PlaySound("Stereo", "Ambient MAIN MENU");
+        PlaySound("Music", "MainTitle");
+    }
+
     private void RegisterPlayers()
     {
         _players.Clear();
         AudioPlayer[] players = FindObjectsOfType<AudioPlayer>(true); 
         foreach (var player in players)
         {
-            string key = player.gameObject.name;
+            string key = player.Name;
             if (_players.ContainsKey(key))
             {
                 Debug.LogWarning($"Duplicate AudioPlayer with name '{key}' found. Ignoring duplicate.");

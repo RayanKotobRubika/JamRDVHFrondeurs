@@ -39,9 +39,24 @@ public class SceneTransition : Singleton<SceneTransition>
     private void UpdateActText(bool restart)
     {
         if(restart)
-            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct);
+            _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct) + " - " + GetYear();
         else
             _blackScreenText.text = "Act " + ((int)GameManager.Instance.CurrentGameAct + 1);
+    }
+
+    private string GetYear()
+    {
+        switch ((int)GameManager.Instance.CurrentGameAct)
+        {
+            case 1:
+                return "1837";
+            case 2:
+                return "1840";
+            case 3:
+                return "1870";
+        }
+
+        return "1840";
     }
 
     public IEnumerator BeginTransition(bool restart = false)
@@ -53,6 +68,8 @@ public class SceneTransition : Singleton<SceneTransition>
 
         yield return StartCoroutine(FadeInBlackScreen());
         OnTransitionOnGoing?.Invoke();
+        AudioManager.Instance.PlaySound("Stereo", "Ambient Acte "+(int)GameManager.Instance.CurrentGameAct);
+        AudioManager.Instance.StopSound("Music", "MainTitle");
         yield return StartCoroutine(FadeOutBlackScreen());
         
         InputManager.Instance.EnableEverything();

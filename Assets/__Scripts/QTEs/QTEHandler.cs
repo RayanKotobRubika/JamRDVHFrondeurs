@@ -143,4 +143,19 @@ public class QTEHandler : MonoBehaviour
         AudioManager.Instance.PlaySound("Player", "QTEEnd");
         OnQTEFail?.Invoke();
     }
+    
+    public void CancelQTE()
+    {
+        if (!_isActive) return;
+
+        _isActive = false;
+        _currentSequence = null;
+        _currentIndex = 0;
+        Timer = 0;
+
+        AudioManager.Instance.PlaySound("Player", "QTEEnd");
+
+        OnQTEFail?.Invoke(); // so UI/other systems clean up properly
+    }
+
 }

@@ -58,13 +58,13 @@ public class Convoyer : MonoBehaviour
         switch (gameAct)
         {
             case GameManager.EnumGameAct.Act1:
-                _delayBeforeSpawn = 3f;
+                _delayBeforeSpawn = 5f;
                 break;
             case GameManager.EnumGameAct.Act2:
-                _delayBeforeSpawn = 4f;
+                _delayBeforeSpawn = 4.5f;
                 break;
             case GameManager.EnumGameAct.Act3:
-                _delayBeforeSpawn = 3.5f;
+                _delayBeforeSpawn = 4f;
                 break;
         }
     }

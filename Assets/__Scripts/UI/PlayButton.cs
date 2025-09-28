@@ -21,6 +21,7 @@ public class PlayButton : MonoBehaviour
 
     public void onClick()
     {
+        AudioManager.Instance.StopSound("Stereo", "Ambient MAIN MENU");
         GameManager.Instance.StartActOne();
         GameManager.Instance.ToggleCursor(true);
         GameManager.Instance.DisableMainMenu();

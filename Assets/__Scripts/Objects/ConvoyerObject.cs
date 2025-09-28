@@ -89,4 +89,25 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         QTEHandler.Instance.OnQTEFail += Fail;
         QTEHandler.Instance.StartQTE();
     }
+    
+    private void Update()
+    {
+        if (CurrentState == ConvoyerObjectState.Pending && TimeManager.Instance.Timer <= 0)
+        {
+            CancelAndDestroy();
+        }
+    }
+
+    public void CancelAndDestroy()
+    {
+        QTEHandler.Instance.CancelQTE();
+
+        _renderer.material = _failMat; // optional feedback
+        CurrentState = ConvoyerObjectState.Fail;
+        CanInteract = false;
+
+        OnCompletion?.Invoke(this);
+        Destroy(gameObject.transform.parent.gameObject);
+    }
+
 }

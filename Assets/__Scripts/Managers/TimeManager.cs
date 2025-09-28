@@ -7,7 +7,7 @@ public class TimeManager : MonoBehaviour
     public static TimeManager Instance;
 
     [SerializeField] private float _levelTime = 120;
-    private float _timer = -1;
+    public float Timer { get; private set; } = -1;
 
     [SerializeField] private Slider _slider;
 
@@ -39,26 +39,28 @@ public class TimeManager : MonoBehaviour
 
     private void StartTimer()
     {
-        _timer = _levelTime;
+        Timer = _levelTime;
         _slider.value = 1;
     }
 
     private void Update()
     {
-        if (_timer <= 0) return;
+        if (Timer <= 0) return;
         
-        _timer -= Time.deltaTime;
-        _slider.value = _timer/_levelTime;
+        Timer -= Time.deltaTime;
+        _slider.value = Timer/_levelTime;
 
-        if (_timer <= 30 && !_thirtySecondsTriggered)
+        if (Timer <= 30 && !_thirtySecondsTriggered)
         {
             OnThirtySecond?.Invoke();
             _thirtySecondsTriggered = true;
+            AudioManager.Instance.PlaySound("CM","30S12");
+            AudioManager.Instance.PlaySound("Music","Timer");
         }
 
-        if (_timer > 0) return;
+        if (Timer > 0) return;
         
-        _timer = 0;
+        Timer = 0;
         OnTimerEnd?.Invoke();
     }
 }

@@ -41,6 +41,9 @@ public class GameManager : Singleton<GameManager>
 
     private EnumGameAct targetGameAct;
 
+    private bool _playedA1 = false;
+    private bool _playedA2 = false;
+
     private void Start()
     {
         //_currentGameAct = EnumGameAct.Act2;
@@ -53,8 +56,6 @@ public class GameManager : Singleton<GameManager>
         SceneTransition.Instance.OnTransitionBegin += HideInGameUI;
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
         SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
-        
-        AudioManager.Instance.PlaySound("Stereo", "Ambient MAIN MENU");
 
         //StartActOne();
         //GoToNextAct(EnumGameAct.Act3);
@@ -73,9 +74,23 @@ public class GameManager : Singleton<GameManager>
 
     private void Update()
     {
+        if (CurrentObjectCount > _maxStackThreshold * 0.5f && !_playedA1)
+        {
+            _playedA1 = true;
+            AudioManager.Instance.PlaySound("CM", "A1");
+        }
+        
+        if (CurrentObjectCount > _maxStackThreshold - 1 && !_playedA2)
+        {
+            _playedA2 = true;
+            AudioManager.Instance.PlaySound("CM", "A2");
+        }
+        
         if (CurrentObjectCount <= _maxStackThreshold) return;
         
         CurrentObjectCount = 0;
+        _playedA1 = false;
+        _playedA2 = false;
         ToggleCursor(true);
         GameOver(EndCause.SlowWork);
     }
@@ -95,7 +110,6 @@ public class GameManager : Singleton<GameManager>
 
     public void GoToNextAct()
     {
-        Debug.Log("aaa");
         targetGameAct = _currentGameAct + 1;
         StartCoroutine(SceneTransition.Instance.BeginTransition());
     }
@@ -144,11 +158,17 @@ public class GameManager : Singleton<GameManager>
     {
         _inputManager.DisableController();
         ToggleCursor(true);
-        
+        AudioManager.Instance.StopSound("Stereo", "Ambient Acte "+(int)GameManager.Instance.CurrentGameAct);
+
         if (QTEHandler.Instance.IsWin)
+        {
+            AudioManager.Instance.PlaySound("Stereo", "Ambient Vote "+(int)GameManager.Instance.CurrentGameAct);
             VoteScreenHandler.Instance.PromptVote();
+        }
         else
+        {
             GameOver(EndCause.LowQteCount);
+        }
     }
 
     private void PromptVote()
@@ -158,9 +178,10 @@ public class GameManager : Singleton<GameManager>
 
     public void GameOver(EndCause endCause)
     {
+        AudioManager.Instance.PlaySound("Stereo", "Ambient GAME OVER");
+        AudioManager.Instance.PlaySound("CM", "GO"+(int)_currentGameAct);
+        AudioManager.Instance.PlaySound("Music", "GO");
         OnLost?.Invoke();
-        Debug.Log("_eçrehfgu_erhfgyu_erhfgu_");
-        Debug.Log("GameOver: "+endCause);
         EndScreenHandler.Instance.ShowEndScreen(endCause);
     }
 
@@ -184,12 +205,14 @@ public class GameManager : Singleton<GameManager>
     public void ActiveInGameUI()
     {
         Helpers.EnableCanvaGroup(_inGameUI);
+        AudioManager.Instance.PlaySound("CM", "Amo"+(int)_currentGameAct);
         ToggleCursor(false);
     }
 
     public void DisableMainMenu()
     {
         AudioManager.Instance.StopSound("Stereo", "Ambient MAIN MENU");
+        AudioManager.Instance.StopSound("Music", "GO");
         Helpers.DisableCanvaGroup(_mainmenu);
     }
 

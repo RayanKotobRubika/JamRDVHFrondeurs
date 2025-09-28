@@ -105,6 +105,7 @@ public class EndScreenHandler : MonoBehaviour
 
     private IEnumerator HideAllSequence()
     {
+        AudioManager.Instance.StopSound("Stereo", "Ambient GAME OVER");
         yield return StartCoroutine(FadeOut(_explanationGroup));
         yield return StartCoroutine(FadeOut(_playAgainGroup));
         yield return StartCoroutine(FadeOut(_contextGroup));
