@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SceneTransition : MonoBehaviour
+public class SceneTransition : Singleton<SceneTransition>
 {
     
     [Header("Settings")]
@@ -18,6 +18,7 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private TMP_Text _blackScreenText;
     
     public Action OnTransitionBegin;
+    public Action OnTransitionOnGoing;
     public Action OnTransitionEnd;
     
     private Color _blackScreenColor;
@@ -41,6 +42,7 @@ public class SceneTransition : MonoBehaviour
         OnTransitionBegin?.Invoke();
 
         yield return StartCoroutine(FadeInBlackScreen());
+        OnTransitionOnGoing?.Invoke();
         yield return StartCoroutine(FadeOutBlackScreen());
         
         InputManager.Instance.EnableEverything();

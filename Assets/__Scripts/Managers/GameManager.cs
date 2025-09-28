@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameManager : Singleton<GameManager>
 {
 
-    public enum GameLevel
+    public enum EnumGameAct
     {
         Act1,
         Act2,
@@ -18,20 +18,30 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private PlayerController _playerController;
     
     public CreateWheel CreateWheel;
+    public EnumGameAct CurrentGameAct = EnumGameAct.Act1;
     
     private InputManager _inputManager;
 
-    public Action<GameLevel> OnGameLevelChanged;
+    public Action<EnumGameAct> OnGameLevelChanged;
 
     private void Start()
     {
         _inputManager = InputManager.Instance;
         _inputManager.OnPause += TogglePause;
+
+        SceneTransition.Instance.OnTransitionOnGoing += TestLevelSwitch;
+        StartCoroutine(SceneTransition.Instance.BeginTransition());
     }
 
     private void OnDisable()
     {
         _inputManager.OnPause -= TogglePause;
+        SceneTransition.Instance.OnTransitionOnGoing -= TestLevelSwitch;
+    }
+
+    private void TestLevelSwitch()
+    {
+        SwitchToAct(EnumGameAct.Act2);
     }
 
     private void TogglePause()
@@ -71,5 +81,11 @@ public class GameManager : Singleton<GameManager>
     public PlayerController GetPlayerController()
     {
         return _playerController;
+    }
+
+    public void SwitchToAct(EnumGameAct gameAct)
+    {
+        CurrentGameAct = gameAct;
+        OnGameLevelChanged?.Invoke(CurrentGameAct);
     }
 }
