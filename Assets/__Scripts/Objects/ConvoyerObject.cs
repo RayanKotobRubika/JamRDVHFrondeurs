@@ -65,7 +65,6 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
 
     private void Fail()
     {
-        Debug.Log("hey");
         QTEHandler.Instance.OnQTESuccess -= Success;
         QTEHandler.Instance.OnQTEFail -= Fail;
         
