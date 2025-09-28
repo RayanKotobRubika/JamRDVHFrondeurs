@@ -14,48 +14,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Data>k__BackingField:
   - Cause: 0
-    CauseText: "Vous \xCAtes Expuls\xE9"
-    ContextText: 'Act 1 : 1837'
-    ExplanationText: "Malgr\xE9 les plusieurs avertissements du contre-ma\xEEtre,
-      vous n'avez pas su \xEAtre assez efficace dans votre travail. \\n\\n  Cela
-      vous a valu un licensiement de l'usine, vous ne ferez pas parti du grand d\xE9veloppement
-      de la Ville-Usine du Creus\xF4t qui arrivera dans les ann\xE9es qui suiveront."
+    CauseText: "Vous \xEAtes expuls\xE9"
+    ContextText: 
+    ExplanationText: "Malgr\xE9 les plusieurs avertissements du contrema\xEEtre,
+      vous n'avez pas su \xEAtre assez efficace dans votre travail. \\n\\n Cela vous
+      a valu un licenciement de l'usine, vous ne ferez pas partie du grand d\xE9veloppement
+      de la Ville-Usine du Creusot qui arrivera dans les ann\xE9es qui suivront."
   - Cause: 1
-    CauseText: "Vous \xCAtes Renvoy\xE9"
-    ContextText: 'Act 1 : 1837'
+    CauseText: "Vous \xEAtes renvoy\xE9"
+    ContextText: 
     ExplanationText: "Votre productivit\xE9 a \xE9t\xE9 jug\xE9e trop faible pour
-      continuer de travailler dans l'usine des fr\xE8res Shneider. \\n\\n Ici, les
-      efforts ne comptent pas, seul les r\xE9sultats sont pris en compte."
+      continuer de travailler dans l'usine des fr\xE8res Schneider. \\n\\n Ici, les
+      efforts ne comptent pas, seuls les r\xE9sultats sont pris en compte."
   - Cause: 2
-    CauseText: "Vous \xCAtes Licensi\xE9"
-    ContextText: 'Act 1 : 1837'
-    ExplanationText: "La raison de votre licensiment ne sera jamais officialis\xE9e,
-      mais \xEAtes certains qu'elle est d\xFB \xE0 votre vote. \\n\\n Des gens qui
-      feront le travail et qui ne risqueront pas de se reb\xE9ller, il est en existe
-      beaucoup. Vous \xEAtes remplacable."
+    CauseText: "Vous \xEAtes licenci\xE9"
+    ContextText: 
+    ExplanationText: "La raison de votre licenciement ne sera jamais officialis\xE9e,
+      mais vous \xEAtes certain qu'elle est due \xE0 votre vote.\\n\\n  Des gens
+      qui feront le travail et qui ne risqueront pas de se rebeller, il en existe
+      beaucoup. Vous \xEAtes rempla\xE7able."
   - Cause: 3
-    CauseText: "Vous \xCAtes Arr\xEAt\xE9"
-    ContextText: 'Act 1 : 1837'
-    ExplanationText: "Vous avez enfin d\xE9cid\xE9 de protester contre l'ordre \xE9tablie
-      dans la Ville-Usine du Creus\xF4t. C'est vos ann\xE9es d'exp\xE9riences qui
-      vous ont men\xE9es a ce moment. \\n\\n Malheureusement pour vous, l'arm\xE9e
-      a mat\xE9e la r\xE9volte. Vous avez \xE9t\xE9 arr\xEAt\xE9 ce jour, qui sera
-      d'ailleurs votre dernier au sein de l'usine des fr\xE8res Shneider."
+    CauseText: "Vous \xEAtes arr\xEAt\xE9"
+    ContextText: 
+    ExplanationText: "Vous avez enfin d\xE9cid\xE9 de protester contre l'ordre \xE9tabli
+      dans la Ville-Usine du Creusot. Ce sont vos ann\xE9es d'exp\xE9rience qui vous
+      ont men\xE9 \xE0 ce moment. \\n\\n  Malheureusement pour vous, l'arm\xE9e a
+      mat\xE9 la r\xE9volte. Vous avez \xE9t\xE9 arr\xEAt\xE9 ce jour, qui sera d'ailleurs
+      votre dernier au sein de l'usine des fr\xE8res Schneider."
   - Cause: 4
-    CauseText: "Vous \xCAtes Parti"
-    ContextText: 'Act 1 : 1837'
+    CauseText: "Vous \xEAtes parti"
+    ContextText: 
     ExplanationText: "Vous ne voulez pas protester, mais vous ne voulez pas non plus
-      continuer de travailler dans ces conditions. Apr\xE8s tant d'ann\xE9e, vous
-      avez endin d\xE9cid\xE9 que le jeu n'en valait pas la chandelle. \\n\\n Vous
+      continuer de travailler dans ces conditions. Apr\xE8s tant d'ann\xE9es, vous
+      avez enfin d\xE9cid\xE9 que le jeu n'en valait pas la chandelle.\\n\\n  Vous
       \xEAtes donc parti, vous \xEAtes rentr\xE9 chez vous, et vous ne retournerez
       plus jamais \xE0 la Ville-Usine."
   - Cause: 5
-    CauseText: "Vous \xCAtes \xC9puis\xE9"
-    ContextText: 'Act 1 : 1837'
-    ExplanationText: "Est-ce par peur? Par d\xE9pit? Ou peut-\xEAtre m\xEAme par
-      lucidit\xE9? Peu importe, vous avez d\xE9cod\xE9 de retourner travailler, par
-      opposition mouvement ouvrier qui est parti protester contre les conditions
-      de travail de l'usine des fr\xE8res Shneider. \\n\\n La majorit\xE9 des ouvriers
-      ont \xE9t\xE9s licensi\xE9s, mais ausit\xF4t remplac\xE9s. Cependant, apr\xE8s
-      tant d'ann\xE9e de loyaux services, vous n'en pouvez plus. Vous aussi, vous
+    CauseText: "Vous \xEAtes \xE9puis\xE9"
+    ContextText: 
+    ExplanationText: "Est-ce par peur ? Par d\xE9pit ? Ou peut-\xEAtre m\xEAme par
+      lucidit\xE9 ? Peu importe, vous avez d\xE9cid\xE9 de retourner travailler,
+      par opposition au mouvement ouvrier qui est parti protester contre les conditions
+      de travail de l'usine des fr\xE8res Schneider.\\n\\n La majorit\xE9 des ouvriers
+      ont \xE9t\xE9 licenci\xE9s, mais aussit\xF4t remplac\xE9s. Cependant, apr\xE8s
+      tant d'ann\xE9es de loyaux services, vous n'en pouvez plus. Vous aussi, vous
       serez remplac\xE9."
