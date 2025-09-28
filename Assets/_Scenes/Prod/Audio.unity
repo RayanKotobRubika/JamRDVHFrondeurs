@@ -433,6 +433,94 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: -89.98021
       objectReference: {fileID: 0}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: SoundList.Array.data[4].Clips.Array.size
+      value: 27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[7]'
+      value: 
+      objectReference: {fileID: 8300000, guid: e85ba9d36a65c40518ddf174eb38d325, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[8]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 6249360bff571422da42f912b9dc2d82, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[9]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2feece6869b4e4472a1f721333708b73, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[10]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 443c3602446d34cfaaea1a8281a26940, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[11]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 85e3dfe291f6e48c49bb391ebdcc7651, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[12]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 66e433291944b476e8a8354be2c6b573, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[13]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a2d2ebeda969946539d0e5b65120aed1, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[14]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a0ff6fae6664042acb9dd5b07fa18fde, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[15]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f81f743a739824fe88448d930a47608e, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[16]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 3e35b41e4202d4944b8e2344805b2113, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[17]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2dcd123131a274a8e92879539a55c5af, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[18]'
+      value: 
+      objectReference: {fileID: 8300000, guid: cce33a2abb5874641b3ed978bf7d1104, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[19]'
+      value: 
+      objectReference: {fileID: 8300000, guid: bfe7c23f8ff4e4bb6a94e1bcbfe4d717, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[20]'
+      value: 
+      objectReference: {fileID: 8300000, guid: aa658b916cbad460d9892adc7615730c, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[21]'
+      value: 
+      objectReference: {fileID: 8300000, guid: ea2a64e1620f548d6a32b43d6aac9734, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[22]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 8d77f5dab11354b98b8a305d9cf2d4d3, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[23]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 414f37882d04c454490da9d0a7419ad1, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[24]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 53dd638f743874145aae5f8e863e8193, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[25]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a1036e389d26148e9942d14c299676f3, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[26]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 9da99f255ed9b41edac11670b49fe937, type: 3}
+    - target: {fileID: 5556432315479849962, guid: 5e85bcdc49c334247896094044915921, type: 3}
+      propertyPath: 'SoundList.Array.data[4].Clips.Array.data[27]'
+      value: 
+      objectReference: {fileID: 8300000, guid: e85ba9d36a65c40518ddf174eb38d325, type: 3}
     - target: {fileID: 6943417756814002276, guid: 5e85bcdc49c334247896094044915921, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0.00000088696834
