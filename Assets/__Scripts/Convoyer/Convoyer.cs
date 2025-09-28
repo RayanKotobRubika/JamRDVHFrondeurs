@@ -129,6 +129,7 @@ public class Convoyer : MonoBehaviour
                 stack.isTaken = true;
                 _spawnPositions[i] = stack;
 
+                GameManager.Instance.CurrentObjectCount++;
                 break;
             }
         }

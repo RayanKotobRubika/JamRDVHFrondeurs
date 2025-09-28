@@ -35,9 +35,11 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
     public void Interact()
     {
         OnInteract?.Invoke(this);
+        GameManager.Instance.CurrentObjectCount--;
         _renderer.material = _pendingMat;
         CanInteract = false;
         CurrentState = ConvoyerObjectState.Pending;
+        AudioManager.Instance.PlaySound("Player", "QTEStart");
     }
 
     private void Success()
@@ -65,18 +67,10 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
 
     private void Fail()
     {
-        QTEHandler.Instance.OnQTESuccess -= Success;
-        QTEHandler.Instance.OnQTEFail -= Fail;
-        
         CurrentState = ConvoyerObjectState.Fail;
 
         _renderer.material = _failMat;
-        if (CurrentState == ConvoyerObjectState.Fail)
-        {
-            QTEHandler.Instance.OnQTESuccess += Success;
-            QTEHandler.Instance.OnQTEFail += Fail;
-            QTEHandler.Instance.StartQTE();
-        }
+        CurrentState = ConvoyerObjectState.Pending;
     }
 
     private void CallStartQTE(ConvoyerObject convoyerObject)

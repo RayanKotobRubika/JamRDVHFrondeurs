@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: _slider
       value: 
       objectReference: {fileID: 1427353891}
+    - target: {fileID: 5673285747841131653, guid: e6a1ebd5965ee694196c56becaa07e6e, type: 3}
+      propertyPath: _levelTime
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8187011941084735574, guid: e6a1ebd5965ee694196c56becaa07e6e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.32418
@@ -2725,6 +2729,10 @@ PrefabInstance:
     - target: {fileID: 5417933109044065438, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7288897798574570909, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
+      propertyPath: _delayBeforeSpawn
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

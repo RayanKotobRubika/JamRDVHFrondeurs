@@ -32,6 +32,7 @@ public class EndScreenHandler : MonoBehaviour
 
     public void ShowEndScreen(EndCause cause)
     {
+        Debug.Log("ShowEndScreen: "+cause);
         _causeTxt.text = _data.GetData(cause).CauseText;
         _contextTxt.text = _data.GetData(cause).ContextText;
         _explanationTxt.text = _data.GetData(cause).ExplanationText;
@@ -61,6 +62,8 @@ public class EndScreenHandler : MonoBehaviour
             group.alpha = Mathf.Clamp01(elapsed / _fadeInTime);
             yield return null;
         }
+        
+        Helpers.EnableCanvaGroup(group);
     }
 
     private IEnumerator FadeOut(CanvasGroup group)
@@ -76,6 +79,7 @@ public class EndScreenHandler : MonoBehaviour
         }
 
         group.alpha = 0;
+        Helpers.DisableCanvaGroup(group);
         group.gameObject.SetActive(false);
     }
 

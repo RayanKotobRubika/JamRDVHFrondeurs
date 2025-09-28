@@ -9,6 +9,8 @@ public class EndScreenData : ScriptableObject
 
     public EndScreenTextData GetData(EndCause cause)
     {
+        Debug.Log("Cause : "+cause);
+        Debug.Log(Data.FirstOrDefault(data => data.Cause == cause).Cause);
         return Data.FirstOrDefault(data => data.Cause == cause);
     }
 }

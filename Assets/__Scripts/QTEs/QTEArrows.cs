@@ -79,7 +79,7 @@ public class QTEArrows : MonoBehaviour
         }
 
         StopAllCoroutines();
-        StartCoroutine(HideAfterDelay());
+        StartCoroutine(RestartAfterDelay());
     }
 
     private void Success()
@@ -99,6 +99,13 @@ public class QTEArrows : MonoBehaviour
     {
         yield return new WaitForSeconds(_hideDelay);
         HideAll();
+    }
+    
+    private IEnumerator RestartAfterDelay()
+    {
+        yield return new WaitForSeconds(_hideDelay);
+        HideAll();
+        QTEHandler.Instance.RestartQTE();
     }
 
     private void HideAll()

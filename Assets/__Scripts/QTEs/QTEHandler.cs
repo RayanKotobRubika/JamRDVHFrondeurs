@@ -51,7 +51,6 @@ public class QTEHandler : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("Level: " + _level);
         if (!_isActive) return;
 
         Timer -= Time.deltaTime;
@@ -61,6 +60,8 @@ public class QTEHandler : MonoBehaviour
 
     public void StartQTE()
     {
+        _levelData = _data.Data[_level];
+        
         if (_isActive)
         {
             Fail();
@@ -77,7 +78,24 @@ public class QTEHandler : MonoBehaviour
         Timer = _levelData.TimeLimit;
         _isActive = true;
         
-        AudioManager.Instance.PlaySound("Player", "QTEStart");
+        OnQTEStart?.Invoke(_currentSequence, _levelData.TimeLimit);
+    }
+
+    public void RestartQTE()
+    {
+        _levelData = _data.Data[_level];
+        
+        _currentSequence = new List<Key>();
+        for (int i = 0; i < _levelData.Length; i++)
+        {
+            Key randomKey = _levelData.Keys[UnityEngine.Random.Range(0, _levelData.Keys.Count)];
+            _currentSequence.Add(randomKey);
+        }
+
+        _currentIndex = 0;
+        Timer = _levelData.TimeLimit;
+        _isActive = true;
+        
         OnQTEStart?.Invoke(_currentSequence, _levelData.TimeLimit);
     }
 

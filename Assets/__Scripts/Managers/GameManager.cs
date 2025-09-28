@@ -2,6 +2,7 @@ using System;
 using Unity.Cinemachine;
 using UnityEditor.Analytics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 [DefaultExecutionOrder(-10)]
@@ -16,6 +17,9 @@ public class GameManager : Singleton<GameManager>
     }
     
     private bool _gamePaused = false;
+    
+    [SerializeField] private int _maxStackThreshold = 6;
+    public int CurrentObjectCount { get; set; } = 0;
     
     [SerializeField] private CanvasGroup _pauseMenu;
     [SerializeField] private CanvasGroup _inGameUI;
@@ -64,6 +68,15 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
+    private void Update()
+    {
+        if (CurrentObjectCount <= _maxStackThreshold) return;
+        
+        CurrentObjectCount = 0;
+        ToggleCursor(true);
+        GameOver(EndCause.SlowWork);
+    }
+
     private void RefreshScene()
     {
         QTEHandler.Instance.SuccessCount = 0;
@@ -78,6 +91,7 @@ public class GameManager : Singleton<GameManager>
 
     public void GoToNextAct()
     {
+        Debug.Log("aaa");
         targetGameAct = _currentGameAct + 1;
         StartCoroutine(SceneTransition.Instance.BeginTransition());
     }
@@ -128,9 +142,9 @@ public class GameManager : Singleton<GameManager>
         ToggleCursor(true);
         
         if (QTEHandler.Instance.IsWin)
-            PromptVote();
+            VoteScreenHandler.Instance.PromptVote();
         else
-            GameOver(EndCause.Protest);
+            GameOver(EndCause.LowQteCount);
     }
 
     private void PromptVote()
@@ -138,8 +152,9 @@ public class GameManager : Singleton<GameManager>
         Debug.Log("Prompt Vote");
     }
 
-    private void GameOver(EndCause endCause)
+    public void GameOver(EndCause endCause)
     {
+        Debug.Log("GameOver: "+endCause);
         EndScreenHandler.Instance.ShowEndScreen(endCause);
     }
 
@@ -174,5 +189,10 @@ public class GameManager : Singleton<GameManager>
     public void ShowMainMenu()
     {
         Helpers.EnableCanvaGroup(_mainmenu);
+    }
+
+    public void ReloadScene()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
