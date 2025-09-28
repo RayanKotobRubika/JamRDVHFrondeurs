@@ -46,15 +46,110 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Stereo
   SoundList:
-  - Name: Ambient
+  - Name: Ambient Acte 1
     Clips:
-    - {fileID: 8300000, guid: ee0c8eafe23d5b34191206efd9068c4a, type: 3}
+    - {fileID: 8300000, guid: 81a37d02a6c8d4a40af071189faf100a, type: 3}
     Type: 2
     PlayOnStart: 1
     PlayDelay: 0
     Loop: 1
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient Acte 2
+    Clips:
+    - {fileID: 8300000, guid: e0ad8d08b21d740f99c9e33a6785d292, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient Acte 3
+    Clips:
+    - {fileID: 8300000, guid: 712e36924056c4547b9b94e504fffdd5, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient Vote 1
+    Clips:
+    - {fileID: 8300000, guid: 1967f067d1a2d4cb890dd57380adbedf, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient Vote 2
+    Clips:
+    - {fileID: 8300000, guid: 8144810375cee4be5af6f391ddad2ce6, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient Vote 3
+    Clips:
+    - {fileID: 8300000, guid: 9e096bb491d094f91aa558d8f3bd8ffa, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient MAIN MENU
+    Clips:
+    - {fileID: 8300000, guid: 112dfefdd0c224af2bdbb1db5d64bee7, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
+  - Name: Ambient GAME OVER
+    Clips:
+    - {fileID: 8300000, guid: 481d2743baa0148e08795985d3933421, type: 3}
+    Type: 2
+    PlayOnStart: 0
+    PlayDelay: 0
+    Loop: 1
+    LoopDelay: 0
+    SpatialBlend: 0
+    Volume: 1
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
 --- !u!1 &2286315046111290402
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,6 +205,10 @@ MonoBehaviour:
     Loop: 0
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 0
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: Vote
     Clips:
     - {fileID: 8300000, guid: e3826bcd49388af4f87fdefc28bab662, type: 3}
@@ -119,6 +218,10 @@ MonoBehaviour:
     Loop: 1
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 0
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
   - Name: MainTitle
     Clips:
     - {fileID: 8300000, guid: 23c8c02549107f64a9e8b976bf075b37, type: 3}
@@ -128,6 +231,10 @@ MonoBehaviour:
     Loop: 1
     LoopDelay: 0
     SpatialBlend: 0
+    Volume: 0
+    RolloffMode: 0
+    MinDistance: 0
+    MaxDistance: 0
 --- !u!1 &3746238091704600068
 GameObject:
   m_ObjectHideFlags: 0

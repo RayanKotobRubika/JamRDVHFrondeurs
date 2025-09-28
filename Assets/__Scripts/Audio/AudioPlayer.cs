@@ -89,6 +89,21 @@ public class AudioPlayer : MonoBehaviour
         source.clip = sound.Clips[Random.Range(0, sound.Clips.Count - 1)];
         source.Play();
     }
+    
+    public void StopSound(string name)
+    {
+        if (!_soundSources.ContainsKey(name))
+        {
+            Debug.LogWarning($"Sound '{name}' not found!");
+            return;
+        }
+
+        AudioSource source = _soundSources[name];
+        if (source.isPlaying)
+        {
+            source.Stop();
+        }
+    }
 
     private IEnumerator PlayAfterDelay(Sound sound, AudioSource source)
     {

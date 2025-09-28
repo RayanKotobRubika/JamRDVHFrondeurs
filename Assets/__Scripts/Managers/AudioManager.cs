@@ -45,4 +45,16 @@ public class AudioManager : MonoBehaviour
 
         player.PlaySound(soundName);
     }
+    
+    public void StopSound(string playerName, string soundName)
+    {
+        if (!_players.TryGetValue(playerName, out var player))
+        {
+            Debug.LogWarning($"AudioPlayer '{playerName}' not found.");
+            return;
+        }
+
+        player.StopSound(soundName);
+    }
+
 }

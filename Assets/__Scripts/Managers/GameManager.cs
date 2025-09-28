@@ -52,6 +52,8 @@ public class GameManager : Singleton<GameManager>
         SceneTransition.Instance.OnTransitionBegin += HideInGameUI;
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
         SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
+        
+        AudioManager.Instance.PlaySound("Stereo", "Ambient MAIN MENU");
 
         //StartActOne();
         //GoToNextAct(EnumGameAct.Act3);
@@ -183,6 +185,7 @@ public class GameManager : Singleton<GameManager>
 
     public void DisableMainMenu()
     {
+        AudioManager.Instance.StopSound("Stereo", "Ambient MAIN MENU");
         Helpers.DisableCanvaGroup(_mainmenu);
     }
 

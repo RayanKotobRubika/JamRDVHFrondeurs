@@ -44,6 +44,19 @@ public class VoteScreenHandler : MonoBehaviour
     public void PromptVote()
     {
         int index = (int)GameManager.Instance.CurrentGameAct - 1;
+        switch (index)
+        {
+            case 1:
+                AudioManager.Instance.PlaySound("Stereo", "Ambient Vote 1");
+                break;
+            case 2:
+                AudioManager.Instance.PlaySound("Stereo", "Ambient Vote 2");
+                break;
+            case 3:
+                AudioManager.Instance.PlaySound("Stereo", "Ambient Vote 3");
+                break;
+        }
+        
         if (index < 0 || index >= _screenSets.Length)
             return;
 
@@ -105,33 +118,55 @@ public class VoteScreenHandler : MonoBehaviour
         }
     }
 
+    private void StopVoteMusic()
+    {
+        int index = (int)GameManager.Instance.CurrentGameAct - 1;
+        switch (index)
+        {
+            case 1:
+                AudioManager.Instance.StopSound("Stereo", "Ambient Vote 1");
+                break;
+            case 2:
+                AudioManager.Instance.StopSound("Stereo", "Ambient Vote 2");
+                break;
+            case 3:
+                AudioManager.Instance.StopSound("Stereo", "Ambient Vote 3");
+                break;
+        } 
+    }
+
     public void RightVote()
     {
         HideAll();
+        StopVoteMusic();
         GameManager.Instance.GoToNextAct();
     }
 
     public void WrongVote()
     {
         HideAll();
+        StopVoteMusic();
         GameManager.Instance.GameOver(EndCause.WrongVote);
     }
     
     public void Protest()
     {
         HideAll();
+        StopVoteMusic();
         GameManager.Instance.GameOver(EndCause.Protest);
     }
 
     public void Exhaustion()
     {
         HideAll();
+        StopVoteMusic();
         GameManager.Instance.GameOver(EndCause.Burnout);
     }
 
     public void Abandon()
     {
         HideAll();
+        StopVoteMusic();
         GameManager.Instance.GameOver(EndCause.Abandon);
     }
 }
