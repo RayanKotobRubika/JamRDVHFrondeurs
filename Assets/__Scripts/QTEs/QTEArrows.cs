@@ -14,6 +14,10 @@ public class QTEArrows : MonoBehaviour
     [SerializeField] private Color _successColor;
     [SerializeField] private Color _errorColor;
     [SerializeField] private float _hideDelay = 0.5f;
+    [SerializeField] private Slider _slider;
+    private float _qteTime;
+    private float _timer;
+    private bool _isActive = false;
 
     private void Start()
     {
@@ -31,10 +35,23 @@ public class QTEArrows : MonoBehaviour
         QTEHandler.Instance.OnCorrectInput -= ValidateArrow;
     }
 
-    private void ShowSequence(List<Key> sequence)
+    private void Update()
     {
-        //Debug.Log("aa");
+        if (!_isActive) return;
+        
+        _timer -= Time.deltaTime;
+        _slider.value = _timer / _qteTime;
+    }
+
+    private void ShowSequence(List<Key> sequence, float time)
+    {
         HideAll();
+        
+        _isActive = true;
+        _slider.value = 1;
+        _qteTime = time;
+        _timer = time;
+        _slider.gameObject.SetActive(true);
 
         for (int i = 0; i < sequence.Count && i < _arrowImages.Count; i++)
         {
@@ -54,6 +71,8 @@ public class QTEArrows : MonoBehaviour
 
     private void ShowFail()
     {
+        _isActive = false;
+        
         foreach (Image img in _arrowImages.Where(img => img.gameObject.activeSelf))
         {
             img.color = _errorColor;
@@ -65,6 +84,8 @@ public class QTEArrows : MonoBehaviour
 
     private void Success()
     {
+        _isActive = false;
+        
         foreach (Image img in _arrowImages.Where(img => img.gameObject.activeSelf))
         {
             img.color = _successColor;
@@ -82,6 +103,8 @@ public class QTEArrows : MonoBehaviour
 
     private void HideAll()
     {
+        _slider.gameObject.SetActive(false);
+        
         foreach (Image img in _arrowImages)
         {
             img.gameObject.SetActive(false);

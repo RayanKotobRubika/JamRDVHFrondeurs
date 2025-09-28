@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.Analytics;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -35,6 +36,7 @@ public class GameManager : Singleton<GameManager>
     {
         _inputManager = InputManager.Instance;
         _inputManager.OnPause += TogglePause;
+        TimeManager.Instance.OnTimerEnd += EndGame;
 
         SceneTransition.Instance.OnTransitionBegin += HideInGameUI;
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
@@ -109,6 +111,32 @@ public class GameManager : Singleton<GameManager>
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
+    }
+
+    private void StartGame()
+    {
+        
+    }
+
+    private void EndGame()
+    {
+        _inputManager.DisableController();
+        ToggleCursor(true);
+        
+        if (QTEHandler.Instance.IsWin)
+            PromptVote();
+        else
+            GameOver(EndCause.Protest);
+    }
+
+    private void PromptVote()
+    {
+        Debug.Log("Prompt Vote");
+    }
+
+    private void GameOver(EndCause endCause)
+    {
+        EndScreenHandler.Instance.ShowEndScreen(endCause);
     }
 
     public PlayerController GetPlayerController()

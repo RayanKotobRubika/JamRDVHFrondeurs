@@ -22,7 +22,7 @@ public class AudioManager : MonoBehaviour
     private void RegisterPlayers()
     {
         _players.Clear();
-        AudioPlayer[] players = FindObjectsOfType<AudioPlayer>(true); // include inactive
+        AudioPlayer[] players = FindObjectsOfType<AudioPlayer>(true); 
         foreach (var player in players)
         {
             string key = player.gameObject.name;

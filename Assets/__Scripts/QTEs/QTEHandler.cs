@@ -15,12 +15,15 @@ public class QTEHandler : MonoBehaviour
     private QTELevelData _levelData;
     private List<Key> _currentSequence;
     private int _currentIndex;
-    private float _timer;
+    public float Timer { get; private set; }
     private bool _isActive;
 
     private InputMap _controls;
 
-    public event Action<List<Key>> OnQTEStart;
+    public int SuccessCount { get; private set; } = 0;
+    public bool IsWin => SuccessCount >= _levelData.RequiredQTECount;
+
+    public event Action<List<Key>, float> OnQTEStart;
     public event Action<int> OnCorrectInput;
     public event Action OnQTESuccess;
     public event Action OnQTEFail;
@@ -48,8 +51,8 @@ public class QTEHandler : MonoBehaviour
     {
         if (!_isActive) return;
 
-        _timer -= Time.deltaTime;
-        if (_timer <= 0f)
+        Timer -= Time.deltaTime;
+        if (Timer <= 0f)
             Fail();
     }
 
@@ -68,11 +71,11 @@ public class QTEHandler : MonoBehaviour
         }
 
         _currentIndex = 0;
-        _timer = _levelData.TimeLimit;
+        Timer = _levelData.TimeLimit;
         _isActive = true;
         
         AudioManager.Instance.PlaySound("Player", "QTEStart");
-        OnQTEStart?.Invoke(_currentSequence);//Debug.Log("QTE Started! Sequence: " + string.Join(", ", _currentSequence));
+        OnQTEStart?.Invoke(_currentSequence, _levelData.TimeLimit);
     }
 
 
@@ -107,6 +110,7 @@ public class QTEHandler : MonoBehaviour
     {
         AudioManager.Instance.PlaySound("Player", "QTESuccess");
         AudioManager.Instance.PlaySound("Player", "QTEEnd");
+        SuccessCount++;
         _isActive = false;
         OnQTESuccess?.Invoke();
     }

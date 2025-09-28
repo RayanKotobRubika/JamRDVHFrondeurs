@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c8bdacfade202e4fb65f9d50a913189, type: 3}
+  m_Name: EndScreenData
+  m_EditorClassIdentifier: 
+  <Data>k__BackingField:
+  - Cause: 0
+    CauseText: "Vous \xCAtes Expuls\xE9"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "Malgr\xE9 les plusieurs avertissements du contre-ma\xEEtre,
+      vous n'avez pas su \xEAtre assez efficace dans votre travail. \\n\\n  Cela
+      vous a valu un licensiement de l'usine, vous ne ferez pas parti du grand d\xE9veloppement
+      de la Ville-Usine du Creus\xF4t qui arrivera dans les ann\xE9es qui suiveront."
+  - Cause: 1
+    CauseText: "Vous \xCAtes Renvoy\xE9"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "Votre productivit\xE9 a \xE9t\xE9 jug\xE9e trop faible pour
+      continuer de travailler dans l'usine des fr\xE8res Shneider. \\n\\n Ici, les
+      efforts ne comptent pas, seul les r\xE9sultats sont pris en compte."
+  - Cause: 2
+    CauseText: "Vous \xCAtes Licensi\xE9"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "La raison de votre licensiment ne sera jamais officialis\xE9e,
+      mais \xEAtes certains qu'elle est d\xFB \xE0 votre vote. \\n\\n Des gens qui
+      feront le travail et qui ne risqueront pas de se reb\xE9ller, il est en existe
+      beaucoup. Vous \xEAtes remplacable."
+  - Cause: 3
+    CauseText: "Vous \xCAtes Arr\xEAt\xE9"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "Vous avez enfin d\xE9cid\xE9 de protester contre l'ordre \xE9tablie
+      dans la Ville-Usine du Creus\xF4t. C'est vos ann\xE9es d'exp\xE9riences qui
+      vous ont men\xE9es a ce moment. \\n\\n Malheureusement pour vous, l'arm\xE9e
+      a mat\xE9e la r\xE9volte. Vous avez \xE9t\xE9 arr\xEAt\xE9 ce jour, qui sera
+      d'ailleurs votre dernier au sein de l'usine des fr\xE8res Shneider."
+  - Cause: 4
+    CauseText: "Vous \xCAtes Parti"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "Vous ne voulez pas protester, mais vou ne voulez pas non plus
+      continuer de travailler dans ces conditions. Apr\xE8s tant d'ann\xE9e, vous
+      avez endin d\xE9cid\xE9 que le jeu n'en valait pas la chandelle. \\n\\n Vous
+      \xEAtes donc parti, vous \xEAtes rentr\xE9 chez vous, et vous ne retournerez
+      plus jamais \xE0 la Ville-Usine."
+  - Cause: 5
+    CauseText: "Vous \xCAtes \xC9puis\xE9"
+    ContextText: 'Act 1 : 1837'
+    ExplanationText: "Est-ce par peur? Par d\xE9pit? Ou peut-\xEAtre m\xEAme par
+      lucidit\xE9? Peu importe, vous avez d\xE9cod\xE9 de retourner travailler, par
+      opposition mouvement ouvrier qui est parti protester contre les conditions
+      de travail de l'usine des fr\xE8res Shneider. \\n\\n La majorit\xE9 des ouvriers
+      ont \xE9t\xE9s licensi\xE9s, mais ausit\xF4t remplac\xE9s. Cependant, apr\xE8s
+      tant d'ann\xE9e de loyaux services, vous n'en pouvez plus. Vous aussi, vous
+      serez remplac\xE9."
