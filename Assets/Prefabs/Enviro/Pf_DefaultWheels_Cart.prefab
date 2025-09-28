@@ -60,9 +60,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a9664afd2e8fdd24e8fb321a2c2991ac, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8219845783113822184, guid: a36f6f8ff690d74408605e6daa76dd40, type: 3}
+    - target: {fileID: -7511558181221131132, guid: a9664afd2e8fdd24e8fb321a2c2991ac, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -3874704425999596296, guid: a36f6f8ff690d74408605e6daa76dd40, type: 3}
+    - target: {fileID: -5754084199372789682, guid: a9664afd2e8fdd24e8fb321a2c2991ac, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1785710239846549686, guid: a36f6f8ff690d74408605e6daa76dd40, type: 3}
     - target: {fileID: 919132149155446097, guid: a9664afd2e8fdd24e8fb321a2c2991ac, type: 3}
       propertyPath: m_Name
-      value: DefaultWheels_Cart
+      value: Pf_DefaultWheels_Cart
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

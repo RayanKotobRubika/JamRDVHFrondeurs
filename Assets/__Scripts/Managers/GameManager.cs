@@ -17,6 +17,7 @@ public class GameManager : Singleton<GameManager>
     }
     
     private bool _gamePaused = false;
+    public Action OnLost;
     
     [SerializeField] private int _maxStackThreshold = 6;
     public int CurrentObjectCount { get; set; } = 0;
@@ -85,6 +86,7 @@ public class GameManager : Singleton<GameManager>
 
     public void StartActOne()
     {
+        EndScreenHandler.Instance.HideAll();
         targetGameAct = EnumGameAct.Act1;
         StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }
@@ -154,6 +156,8 @@ public class GameManager : Singleton<GameManager>
 
     public void GameOver(EndCause endCause)
     {
+        OnLost?.Invoke();
+        Debug.Log("_eçrehfgu_erhfgyu_erhfgu_");
         Debug.Log("GameOver: "+endCause);
         EndScreenHandler.Instance.ShowEndScreen(endCause);
     }

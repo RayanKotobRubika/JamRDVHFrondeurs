@@ -16,12 +16,12 @@ MonoBehaviour:
   - Keys: 3d0000003e0000003f00000040000000
     TimeLimit: 5
     Length: 3
-    RequiredQTECount: 0
+    RequiredQTECount: 5
   - Keys: 3d0000003e0000003f00000040000000
     TimeLimit: 4
     Length: 4
-    RequiredQTECount: 0
+    RequiredQTECount: 8
   - Keys: 3d0000003e0000003f00000040000000
     TimeLimit: 3
     Length: 5
-    RequiredQTECount: 0
+    RequiredQTECount: 8

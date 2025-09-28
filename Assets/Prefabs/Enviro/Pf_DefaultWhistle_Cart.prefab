@@ -60,9 +60,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 46a179f3469a49c488eddcb0668283ac, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8233091386691834207, guid: ac97ad6e534fa244687c37127186eaa6, type: 3}
+    - target: {fileID: -7511558181221131132, guid: 46a179f3469a49c488eddcb0668283ac, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -3874704425999596296, guid: ac97ad6e534fa244687c37127186eaa6, type: 3}
+    - target: {fileID: -5754084199372789682, guid: 46a179f3469a49c488eddcb0668283ac, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -8648318600413387219, guid: ac97ad6e534fa244687c37127186eaa6, type: 3}
     - target: {fileID: 919132149155446097, guid: 46a179f3469a49c488eddcb0668283ac, type: 3}
       propertyPath: m_Name
-      value: DefaultWhistle_Cart
+      value: Pf_DefaultWhistle_Cart
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

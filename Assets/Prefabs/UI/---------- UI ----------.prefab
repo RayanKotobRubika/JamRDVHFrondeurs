@@ -5757,7 +5757,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 476487449355308169, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 476487449355308169, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -5805,7 +5805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 873074313962841711, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 873074313962841711, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -6042,6 +6042,10 @@ PrefabInstance:
     - target: {fileID: 8619951310966989724, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -350
+      objectReference: {fileID: 0}
+    - target: {fileID: 8827685997578126174, guid: d003ed3befd2c784097ebef9f3d496b7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
