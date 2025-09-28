@@ -432,6 +432,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Convoyer
       objectReference: {fileID: 0}
+    - target: {fileID: 6535398883863983390, guid: 4ea0c917e863cd84693136573506743e, type: 3}
+      propertyPath: _delayBeforeSpawn
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -596,15 +600,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7286927218168726539, guid: d56da00ea3274a94a8398563a5e87244, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.00216
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7286927218168726539, guid: d56da00ea3274a94a8398563a5e87244, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.01648
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7286927218168726539, guid: d56da00ea3274a94a8398563a5e87244, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00818
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7286927218168726539, guid: d56da00ea3274a94a8398563a5e87244, type: 3}
       propertyPath: m_LocalRotation.w

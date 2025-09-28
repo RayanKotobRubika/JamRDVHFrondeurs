@@ -27,8 +27,11 @@ public class EnviroHandler : MonoBehaviour
     private void HandleEnviroSwitch(GameManager.EnumGameAct gameAct)
     {
         DefaultEnviroByAct newEnviro = _acts.Find(e => e.GameAct == gameAct);
-        DefaultEnviroByAct oldEnviro = _acts.Find(e => e.GameAct == gameAct - 1);
         newEnviro.DefaultItemOnCart.SetActive(true);
-        oldEnviro.DefaultItemOnCart.SetActive(false);
+        if (GameManager.Instance.CurrentGameAct - 1 != 0)
+        {
+            DefaultEnviroByAct oldEnviro = _acts.Find(e => e.GameAct == gameAct - 1);
+            oldEnviro.DefaultItemOnCart.SetActive(false);
+        }
     }
 }

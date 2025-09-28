@@ -42,7 +42,7 @@ public class GameManager : Singleton<GameManager>
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
         SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
         
-        GoToNextAct(EnumGameAct.Act2);
+        StartActOne();
     }
 
     private void OnDisable()
@@ -111,11 +111,6 @@ public class GameManager : Singleton<GameManager>
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
-    }
-
-    private void StartGame()
-    {
-        
     }
 
     private void EndGame()

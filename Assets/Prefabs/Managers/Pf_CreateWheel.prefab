@@ -48,9 +48,18 @@ MonoBehaviour:
   - GameAct: 1
     ObjectToCraft: {fileID: 8117492041373500265, guid: dca7af8f751c08b4d9923e7a02a9ff17, type: 3}
   - GameAct: 2
-    ObjectToCraft: {fileID: 0}
+    ObjectToCraft: {fileID: 4758889787932823320, guid: ba2a7773c5dd68e46a11cb878a1af356, type: 3}
   - GameAct: 3
     ObjectToCraft: {fileID: 0}
-  _initialSpawnTransform: {fileID: 0}
+  _wheelSpawnTransform: {fileID: 0}
+  _whistleSpawnTransforms:
+  - Spawn: {fileID: 0}
+    isTaken: 0
+  - Spawn: {fileID: 0}
+    isTaken: 0
+  - Spawn: {fileID: 0}
+    isTaken: 0
+  - Spawn: {fileID: 0}
+    isTaken: 0
   _horizontalJitter: 0.1
   ObjectProduced: 0

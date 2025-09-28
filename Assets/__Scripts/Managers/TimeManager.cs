@@ -7,7 +7,7 @@ public class TimeManager : MonoBehaviour
     public static TimeManager Instance;
 
     [SerializeField] private float _levelTime = 120;
-    private float _timer;
+    private float _timer = -1;
 
     [SerializeField] private Slider _slider;
 
@@ -27,6 +27,17 @@ public class TimeManager : MonoBehaviour
     }
 
     private void Start()
+    {
+        SceneTransition.Instance.OnTransitionEnd += StartTimer;
+    }
+
+    private void OnDisable()
+    {
+        if(SceneTransition.Instance != null)
+            SceneTransition.Instance.OnTransitionEnd -= StartTimer;
+    }
+
+    private void StartTimer()
     {
         _timer = _levelTime;
         _slider.value = 1;
