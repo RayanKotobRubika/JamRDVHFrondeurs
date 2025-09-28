@@ -37,6 +37,7 @@ public class AudioPlayer : MonoBehaviour
             }
 
             _soundSources[sound.Name] = source;
+            Debug.Log("Sound Name : "+sound.Name+" in the "+Name);
 
             if (!sound.PlayOnStart) continue;
 

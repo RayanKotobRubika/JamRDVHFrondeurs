@@ -43,7 +43,7 @@ public class VoteScreenHandler : MonoBehaviour
 
     public void PromptVote()
     {
-        int index = (int)GameManager.Instance.CurrentGameAct - 1;
+        int index = (int)GameManager.Instance.CurrentGameAct;
         switch (index)
         {
             case 1:
@@ -54,6 +54,9 @@ public class VoteScreenHandler : MonoBehaviour
                 break;
             case 3:
                 AudioManager.Instance.PlaySound("Stereo", "Ambient Vote 3");
+                break;
+            default:
+                AudioManager.Instance.PlaySound("Stereo", "Ambient Vote 1");
                 break;
         }
         

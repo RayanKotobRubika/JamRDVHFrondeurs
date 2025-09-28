@@ -43,7 +43,6 @@ public class EndScreenHandler : MonoBehaviour
 
     private IEnumerator FadeSequence()
     {
-
         // Correct order: Screen → Cause → Context → Explanation
         yield return StartCoroutine(FadeIn(_screenGroup));
         yield return StartCoroutine(FadeIn(_contextGroup));

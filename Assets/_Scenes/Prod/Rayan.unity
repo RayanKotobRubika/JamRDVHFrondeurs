@@ -998,6 +998,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1650422061}
     m_Modifications:
+    - target: {fileID: 2205578641310772841, guid: 1e2fb80c96684564a9ab1fcdf3cc6dfc, type: 3}
+      propertyPath: SoundList.Array.data[6].Name
+      value: AmbientMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 2205578641310772841, guid: 1e2fb80c96684564a9ab1fcdf3cc6dfc, type: 3}
+      propertyPath: SoundList.Array.data[0].PlayOnStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5494046155109184227, guid: 1e2fb80c96684564a9ab1fcdf3cc6dfc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.3918301

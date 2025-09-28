@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class AudioManager : MonoBehaviour
 {
@@ -25,7 +28,7 @@ public class AudioManager : MonoBehaviour
         AudioPlayer[] players = FindObjectsOfType<AudioPlayer>(true); 
         foreach (var player in players)
         {
-            string key = player.gameObject.name;
+            string key = player.Name;
             if (_players.ContainsKey(key))
             {
                 Debug.LogWarning($"Duplicate AudioPlayer with name '{key}' found. Ignoring duplicate.");
