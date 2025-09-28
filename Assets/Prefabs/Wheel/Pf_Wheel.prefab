@@ -117,11 +117,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: e3c82b86d678575479f7d5977de47755, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: e27eb2b03f6a11547a49be5fbb9a19d9, type: 2}
+      objectReference: {fileID: 8219845783113822184, guid: a36f6f8ff690d74408605e6daa76dd40, type: 3}
     - target: {fileID: -7511558181221131132, guid: e3c82b86d678575479f7d5977de47755, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 44acf0b20fe8b6b4cb5059a501d89eee, type: 2}
+      objectReference: {fileID: -3874704425999596296, guid: a36f6f8ff690d74408605e6daa76dd40, type: 3}
     - target: {fileID: 919132149155446097, guid: e3c82b86d678575479f7d5977de47755, type: 3}
       propertyPath: m_Name
       value: Pf_Wheel
