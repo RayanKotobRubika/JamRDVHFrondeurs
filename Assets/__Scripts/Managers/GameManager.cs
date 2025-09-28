@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [DefaultExecutionOrder(-10)]
 public class GameManager : Singleton<GameManager>
@@ -20,7 +21,7 @@ public class GameManager : Singleton<GameManager>
     
     private EnumGameAct _currentGameAct = EnumGameAct.Act1;
     
-    public CreateWheel CreateWheel;
+    [FormerlySerializedAs("CreateWheel")] public CreateObject createObject;
     
     public EnumGameAct CurrentGameAct { get => _currentGameAct; set => _currentGameAct = value; }
     
@@ -35,18 +36,33 @@ public class GameManager : Singleton<GameManager>
         _inputManager = InputManager.Instance;
         _inputManager.OnPause += TogglePause;
 
+        SceneTransition.Instance.OnTransitionBegin += HideInGameUI;
         SceneTransition.Instance.OnTransitionOnGoing += RefreshScene;
+        SceneTransition.Instance.OnTransitionEnd += ActiveInGameUI;
+        
+        GoToNextAct(EnumGameAct.Act2);
     }
 
     private void OnDisable()
     {
         _inputManager.OnPause -= TogglePause;
-        SceneTransition.Instance.OnTransitionOnGoing -= RefreshScene;
+        if (SceneTransition.Instance != null)
+        {
+            SceneTransition.Instance.OnTransitionBegin -= HideInGameUI;
+            SceneTransition.Instance.OnTransitionOnGoing -= RefreshScene;
+            SceneTransition.Instance.OnTransitionEnd -= ActiveInGameUI;
+        }
     }
 
     private void RefreshScene()
     {
         SwitchToAct(targetGameAct);
+    }
+
+    public void StartActOne()
+    {
+        targetGameAct = EnumGameAct.Act1;
+        StartCoroutine(SceneTransition.Instance.BeginTransition(true));
     }
 
     public void GoToNextAct(EnumGameAct gameAct)
@@ -104,5 +120,15 @@ public class GameManager : Singleton<GameManager>
     {
         _currentGameAct = gameAct;
         OnGameLevelChanged?.Invoke(_currentGameAct);
+    }
+
+    public void HideInGameUI()
+    {
+        Helpers.DisableCanvaGroup(_inGameUI);
+    }
+
+    public void ActiveInGameUI()
+    {
+        Helpers.EnableCanvaGroup(_inGameUI);
     }
 }

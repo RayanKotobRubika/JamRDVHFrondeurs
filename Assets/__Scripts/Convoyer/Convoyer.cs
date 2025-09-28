@@ -22,11 +22,15 @@ public class Convoyer : MonoBehaviour
     [SerializeField] private float _delayBeforeSpawn = 5.0f;
     [SerializeField] private float _timeToLand = 1.5f;
     
-    [SerializeField] private List<ConvoyerObjectStack> _spawnPositions; 
+    [SerializeField] private List<ConvoyerObjectStack> _spawnPositions;
+
+    private Coroutine _produceCoroutine;
 
     private void Start()
     {
+        //_produceCoroutine = StartCoroutine(SpawnObject());
         ConvoyerObject.OnInteract += SetToWork;
+        SceneTransition.Instance.OnTransitionBegin += StopProducing;
         SceneTransition.Instance.OnTransitionOnGoing += ClearStack;
         SceneTransition.Instance.OnTransitionEnd += StartProducing;
     }
@@ -48,22 +52,17 @@ public class Convoyer : MonoBehaviour
 
     private void StartProducing()
     {
-        StartCoroutine(SpawnObject());
+        _produceCoroutine = StartCoroutine(SpawnObject());
+    }
+
+    private void StopProducing()
+    {
+        StopCoroutine(_produceCoroutine);
     }
 
     private void SetToWork(ConvoyerObject convoyerObject)
     {
         convoyerObject.transform.parent.position = _convoyerObjectWorkPos.position;
-        
-        // Debug.Log($"Je cherche {convoyerObject.name}, instanceID={convoyerObject.GetInstanceID()}");
-        //
-        // for (int i = 0; i < _spawnPositions.Count; i++)
-        // {
-        //     if (_spawnPositions[i].ConvoyerObject != null)
-        //         Debug.Log($"Slot {i} contient {_spawnPositions[i].ConvoyerObject.name}, instanceID={_spawnPositions[i].ConvoyerObject.GetInstanceID()}");
-        //     else
-        //         Debug.Log($"Slot {i} est vide");
-        // }
         
         int index = _spawnPositions.FindIndex(x => x.ConvoyerObject == convoyerObject);
         ConvoyerObjectStack pendingObject = _spawnPositions[index];

@@ -598,6 +598,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6843685882460885991, guid: 0c7ec133adabd614d81bfa4135aa6945, type: 3}
   m_PrefabInstance: {fileID: 1083481381}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1208365930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1208365931}
+  m_Layer: 0
+  m_Name: WhistleSpawnTransform_03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1208365931
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208365930}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.589, y: 2.327, z: -0.266}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1219596543
 GameObject:
   m_ObjectHideFlags: 0
@@ -889,6 +920,37 @@ Transform:
   - {fileID: 776438292}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1748761038
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1748761039}
+  m_Layer: 0
+  m_Name: WhistleSpawnTransform_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1748761039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748761038}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.589, y: 2.327, z: 0.184}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1765122451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -961,6 +1023,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5335251804680056084, guid: 7b2b220038b59ac48ae9064c2cf37867, type: 3}
   m_PrefabInstance: {fileID: 146960227303225803}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1959324812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1959324813}
+  m_Layer: 0
+  m_Name: WhistleSpawnTransform_02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1959324813
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959324812}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.589, y: 2.327, z: -0.036}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2000066243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000066244}
+  m_Layer: 0
+  m_Name: WhistleSpawnTransform_04
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000066244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000066243}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.589, y: 2.327, z: -0.527}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2137796937 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3622468856370287366, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
@@ -1109,7 +1233,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1372449635851999824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
       propertyPath: m_Name
-      value: CreateWheel
+      value: CreateObject
       objectReference: {fileID: 0}
     - target: {fileID: 3622468856370287366, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1152,13 +1276,33 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
-      propertyPath: _wheelPrefab
-      value: 
-      objectReference: {fileID: 8117492041373500265, guid: dca7af8f751c08b4d9923e7a02a9ff17, type: 3}
-    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
       propertyPath: _initialSpawnTransform
       value: 
       objectReference: {fileID: 718569938}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _whistleSpawnTransforms.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _objectsToCraft.Array.data[1].ObjectToCraft
+      value: 
+      objectReference: {fileID: 4758889787932823320, guid: ba2a7773c5dd68e46a11cb878a1af356, type: 3}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _whistleSpawnTransforms.Array.data[0].Spawn
+      value: 
+      objectReference: {fileID: 1748761039}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _whistleSpawnTransforms.Array.data[1].Spawn
+      value: 
+      objectReference: {fileID: 1959324813}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _whistleSpawnTransforms.Array.data[2].Spawn
+      value: 
+      objectReference: {fileID: 1208365931}
+    - target: {fileID: 4415498072135224824, guid: a4c38dee3058a2b4cad436d95c24ffde, type: 3}
+      propertyPath: _whistleSpawnTransforms.Array.data[3].Spawn
+      value: 
+      objectReference: {fileID: 2000066244}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2264,9 +2408,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1241819758}
     m_Modifications:
+    - target: {fileID: 3214490165626176875, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4646463406257630756, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
       propertyPath: m_Name
       value: Enviro
+      objectReference: {fileID: 0}
+    - target: {fileID: 5216500282227940086, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5417933109044065438, guid: 77e3fc78edf7d4f4498a3c71f89f5802, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2624,6 +2776,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2137796938}
     - target: {fileID: 6062972917477608326, guid: 23df9ca24000a6a4e941147385b3e6a9, type: 3}
+      propertyPath: createObject
+      value: 
+      objectReference: {fileID: 2137796938}
+    - target: {fileID: 6062972917477608326, guid: 23df9ca24000a6a4e941147385b3e6a9, type: 3}
       propertyPath: CurrentGameAct
       value: 1
       objectReference: {fileID: 0}
@@ -2687,3 +2843,7 @@ SceneRoots:
   - {fileID: 1304036787}
   - {fileID: 290070031}
   - {fileID: 718569938}
+  - {fileID: 1748761039}
+  - {fileID: 1959324813}
+  - {fileID: 1208365931}
+  - {fileID: 2000066244}

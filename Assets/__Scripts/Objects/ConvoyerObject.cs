@@ -56,11 +56,11 @@ public class ConvoyerObject : MonoBehaviour, IInteractable
         CurrentState = ConvoyerObjectState.Success;
         CanInteract = false;
         
-        GameManager.Instance.CreateWheel.AddWheel();
+        GameManager.Instance.createObject.CraftObject();
         
         OnCompletion?.Invoke(this);
         _renderer.material = _doneMat;
-        Destroy(gameObject);
+        Destroy(gameObject.transform.parent.gameObject);
     }
 
     private void Fail()

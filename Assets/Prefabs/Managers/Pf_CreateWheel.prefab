@@ -44,7 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aa5349c6a8e23a4796b9b20fc479f31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _wheelPrefab: {fileID: 0}
+  _objectsToCraft:
+  - GameAct: 1
+    ObjectToCraft: {fileID: 8117492041373500265, guid: dca7af8f751c08b4d9923e7a02a9ff17, type: 3}
+  - GameAct: 2
+    ObjectToCraft: {fileID: 0}
+  - GameAct: 3
+    ObjectToCraft: {fileID: 0}
   _initialSpawnTransform: {fileID: 0}
-  _verticalOffset: 0.5
   _horizontalJitter: 0.1
+  ObjectProduced: 0
